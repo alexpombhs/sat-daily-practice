@@ -29,6 +29,7 @@ export function buildStudyPlanCalendarDays({
   month,
   sessions,
   attempts,
+  dailyQuestionGoal,
   recommendedSessionsPerDay,
   questionsPerSession,
   today=new Date(),
@@ -39,6 +40,7 @@ export function buildStudyPlanCalendarDays({
   month:number
   sessions:SessionSummary[]
   attempts:Attempt[]
+  dailyQuestionGoal?:number
   recommendedSessionsPerDay:number
   questionsPerSession:number
   today?:Date
@@ -54,7 +56,7 @@ export function buildStudyPlanCalendarDays({
   const scheduledExamDates=(examDates?.length?examDates:examDate?[examDate]:[]).filter(Boolean).sort()
   const examDateSet=new Set(scheduledExamDates)
   const planningEnd=scheduledExamDates[scheduledExamDates.length-1]
-  const targetQuestions=Math.max(0,recommendedSessionsPerDay*questionsPerSession)
+  const targetQuestions=Math.max(0,dailyQuestionGoal??recommendedSessionsPerDay*questionsPerSession)
   const totals=new Map<string,{sessions:number;questions:number;targetQuestions?:number}>()
 
   sessions.forEach(session=>{

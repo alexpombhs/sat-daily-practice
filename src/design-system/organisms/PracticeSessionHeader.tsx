@@ -41,9 +41,7 @@ export default function PracticeSessionHeader({moduleLabel,subjectLabel,sourceTe
       </AlexBox>
     </AlexBox>
     <AlexBox className="question-nav">
-      {!reviewMode&&onFinishEarly&&<AlexButton tone="secondary" onClick={onFinishEarly} disabled={!canFinishEarly} sx={{fontSize:12}}>
-        Finish early
-      </AlexButton>}
+      {!reviewMode&&onFinishEarly&&<AlexButton tone="secondary" onClick={onFinishEarly} disabled={!canFinishEarly} sx={{fontSize:12}}>Finish early</AlexButton>}
       <AlexIconButton
         label="Previous question"
         onClick={onPrevious}
