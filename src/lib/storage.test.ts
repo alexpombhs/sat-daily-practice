@@ -18,8 +18,8 @@ describe('default practice settings',()=>{
     })
   })
 
-  it('uses a future default exam date',()=>{
-    expect(DEFAULT_SETTINGS.targetExamDate).toMatch(/^\d{4}-\d{2}-\d{2}$/)
-    expect(new Date(`${DEFAULT_SETTINGS.targetExamDate}T12:00:00`).getTime()).toBeGreaterThan(Date.now())
+  it('does not invent an exam date when none has been configured',()=>{
+    expect(DEFAULT_SETTINGS.targetExamDate).toBeUndefined()
+    expect(DEFAULT_SETTINGS.examTargets).toBeUndefined()
   })
 })
