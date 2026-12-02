@@ -31,6 +31,20 @@ describe('practice plan recommendations',()=>{
     expect(larger.remainingSessions).toBeGreaterThan(small.remainingSessions)
   })
 
+  it('honors a six-question session and a twelve-question daily goal regardless of coverage or score',()=>{
+    const configured={...baseSettings,questionsPerSession:6}
+    for(const date of [undefined,isoDateFromToday(1),isoDateFromToday(3),isoDateFromToday(90)]){
+      const plan=buildPracticePlanRecommendation({...configured,targetExamDate:date},QUESTION_BANK,[],performance(1500))
+      expect(plan.questionsPerSession).toBe(6)
+      expect(plan.recommendedSessionsPerDay).toBe(2)
+      expect(plan.dailyQuestionGoal).toBe(12)
+      expect(plan.estimatedDailyMinutes).toBe(24)
+    }
+    const complete=buildPracticePlanRecommendation(configured,[],[],performance(1500))
+    expect(complete.remainingQuestions).toBe(0)
+    expect(complete.dailyQuestionGoal).toBe(12)
+  })
+
   it('compares the configured target score with the practice estimate',()=>{
     const plan=buildPracticePlanRecommendation(baseSettings,QUESTION_BANK,[],performance(1200,'math'))
     expect(plan.targetScore).toBe(1400)
@@ -67,7 +81,7 @@ describe('practice plan recommendations',()=>{
     }))
     const plan=buildPracticePlanRecommendation(baseSettings,QUESTION_BANK,slowAttempts,performance(1200))
     expect(plan.estimatedSessionMinutes).toBe(20)
-    expect(plan.estimatedDailyMinutes).toBe(20)
+    expect(plan.estimatedDailyMinutes).toBe(40)
     expect(plan.paceSource).toBe('configured plan')
   })
 
@@ -112,7 +126,7 @@ describe('practice plan recommendations',()=>{
     expect(plan.isExamDay).toBe(false)
     expect(plan.activeExamLabel).toBe('SAT')
     expect(plan.daysRemaining).toBe(45)
-    expect(plan.recommendedSessionsPerDay).toBe(1)
+    expect(plan.recommendedSessionsPerDay).toBe(2)
   })
 
 
