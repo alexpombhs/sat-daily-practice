@@ -23,8 +23,9 @@ export default function PracticeGoalSettings({settings,onChange}:Props){
   useEffect(()=>setScoreDraft(settings.targetScore?.toString()??''),[settings.targetScore])
   function commitScore(){
     const score=Number(scoreDraft)
-    if(validTargetScore(score))onChange({targetScore:score})
-    else setScoreDraft(settings.targetScore?.toString()??'')
+    if(validTargetScore(score)){
+      if(score!==settings.targetScore)onChange({targetScore:score})
+    }else setScoreDraft(settings.targetScore?.toString()??'')
   }
 
   function saveExamTargets(next:ExamTarget[]){
@@ -44,7 +45,7 @@ export default function PracticeGoalSettings({settings,onChange}:Props){
       />
       <PracticeSettingField
         label="Target score"
-        helperText="Your practice estimate is compared with this goal."
+        helperText="Your practice estimate is compared with this goal. Enter a valid score and press Enter or leave the field to save."
         control={<AlexTextField fullWidth size="small" type="number" label="Target score" value={scoreDraft} inputProps={{min:400,max:1600,step:10}} placeholder="e.g. 1400" onChange={event=>setScoreDraft(event.target.value)} onBlur={commitScore} onKeyDown={event=>{if(event.key==='Enter'){event.preventDefault();commitScore()}}}/>}
       />
     </SettingsFieldGroup>
