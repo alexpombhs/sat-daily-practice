@@ -63,7 +63,9 @@ export default function App(){
   const[sidebarCollapsed,setSidebarCollapsed]=useState(false)
   const[authUser,setAuthUser]=useState<AuthUser|null>(null)
   const[authReady,setAuthReady]=useState(false)
-  const[settingsCloudReady,setSettingsCloudReady]=useState(false)
+  const[settingsCloudUser,setSettingsCloudUser]=useState<string|null>(null)
+  const[settingsLoadError,setSettingsLoadError]=useState(false)
+  const[settingsReload,setSettingsReload]=useState(0)
   const settingsSaveQueue=useRef<Promise<unknown>>(Promise.resolve())
   const[questionBank,setQuestionBank]=useState<PracticeQuestion[]>([])
   const[questionBankLoadState,setQuestionBankLoadState]=useState<'loading'|'ready'|'error'>('loading')
@@ -190,35 +192,37 @@ export default function App(){
     if(!authReady)return
     if(!authUser){
       setSettings({...DEFAULT_SETTINGS})
-      setSettingsCloudReady(false)
+      setSettingsCloudUser(null)
+    setSettingsLoadError(false)
       return
     }
     let cancelled=false
-    setSettingsCloudReady(false)
+    setSettingsCloudUser(null)
+    setSettingsLoadError(false)
+    const userId=authUser.id
     void (async()=>{
       try{
-        const cloudSettings=await loadUserSettings()
+        const cloudSettings=await loadUserSettings(userId)
         if(cancelled)return
         const nextSettings={...DEFAULT_SETTINGS,...(cloudSettings??{})}
         setSettings(nextSettings)
-        if(!cloudSettings)await saveUserSettings(nextSettings)
+        setSettingsCloudUser(userId)
       }catch(error){
+        if(!cancelled)setSettingsLoadError(true)
         console.warn('Supabase settings load failed',error)
-      }finally{
-        if(!cancelled)setSettingsCloudReady(true)
       }
     })()
     return()=>{cancelled=true}
-  },[authReady,authUser?.id])
+  },[authReady,authUser?.id,settingsReload])
   useEffect(()=>{
-    if(!authUser||!settingsCloudReady)return
+    if(!authUser||settingsCloudUser!==authUser.id)return
     // Serialize writes: changing a test's date, label, and score quickly must
     // never let an older Supabase response overwrite the latest settings.
     settingsSaveQueue.current=settingsSaveQueue.current
       .catch(error=>console.warn('Previous settings save failed',error))
-      .then(()=>saveUserSettings(settings))
+      .then(()=>saveUserSettings(settings,authUser.id))
       .catch(error=>console.warn('Supabase settings save failed',error))
-  },[settings,authUser?.id,settingsCloudReady])
+  },[settings,authUser?.id,settingsCloudUser])
   useEffect(()=>{
     setReviewContentTab('question')
   },[i,reviewMode])
@@ -645,6 +649,10 @@ export default function App(){
     <div className="page-heading"><div><p className="eyebrow">Account</p><h1>Account & sync</h1></div></div>
     <AccountAuthPanel email={authUser?.email??null}/>
   </main>,'#F7F6F2')
+
+  if(authUser&&settingsCloudUser!==authUser.id)return withSidebar('dashboard',<main className="practice" role="status" style={{padding:24}}>
+    {settingsLoadError?<><p>Unable to load saved settings. Your cloud preferences have not been overwritten.</p><AlexButton onClick={()=>setSettingsReload(value=>value+1)}>Retry settings load</AlexButton></>:'Loading saved settings…'}
+  </main>)
 
   if(questionBankLoadState!=='ready')return withSidebar('dashboard',
     <main className="practice" role="status" aria-live="polite" style={{padding:24}}>
