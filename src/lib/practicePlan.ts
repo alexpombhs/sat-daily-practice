@@ -39,7 +39,7 @@ export function examTargetsFromSettings(settings:Settings):ExamTarget[]{
   const targets:ExamTarget[]=(settings.examTargets??[])
     .filter(target=>target&&typeof target.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(target.date))
     .map(target=>({label:target.label?.trim()||'Exam',date:target.date,score:target.score,readingWritingScore:target.readingWritingScore,mathScore:target.mathScore}))
-  if(targets.length===0&&settings.targetExamDate){
+  if(settings.examTargets===undefined&&settings.targetExamDate){
     targets.push({label:'Exam',date:settings.targetExamDate})
   }
   return targets
@@ -88,26 +88,11 @@ export function buildPracticePlanRecommendation(settings:Settings,questions:Prac
   const scoreGap=targetScore!==null&&estimatedScore!==null?targetScore-estimatedScore:null
   const needsScoreWork=targetScore!==null&&(estimatedScore===null||(scoreGap!==null&&scoreGap>0))
 
-  const hasActiveGoal=remainingQuestions>0||needsScoreWork
   const plannedMinutesPerQuestion=Math.max(.25,settings.fallbackMinutesPerQuestion??2)
 
-  // Keep the daily study-plan target intentionally small and actionable.
-  // When an exam date is known, pace unseen questions across the remaining
-  // preparation days, but never prescribe fewer than 10 or more than 20.
-  // Once new-question coverage is complete, keep a light 10-question mixed
-  // practice target only when score work is still needed.
-  let desiredDailyQuestions=15
-  if(remainingQuestions<=0){
-    desiredDailyQuestions=needsScoreWork?10:0
-  }else if(activeExamDate&&daysRemaining>0){
-    desiredDailyQuestions=Math.max(10,Math.min(20,Math.ceil(remainingQuestions/daysRemaining)))
-  }else{
-    desiredDailyQuestions=Math.max(10,Math.min(20,questionsPerSession))
-  }
-  // Use understandable 10 / 15 / 20 question milestones instead of odd numbers.
-  const roundedDailyQuestions=[10,15,20].reduce((best,value)=>Math.abs(value-desiredDailyQuestions)<Math.abs(best-desiredDailyQuestions)?value:best,10)
-  const dailyQuestionGoal=isExamDay||!hasActiveGoal?0:roundedDailyQuestions
-  const recommendedSessionsPerDay=dailyQuestionGoal>0?Math.max(1,Math.ceil(dailyQuestionGoal/questionsPerSession)):0
+  // Daily goal is independent of the configured practice session size.
+  const dailyQuestionGoal=isExamDay?0:10
+  const recommendedSessionsPerDay=Math.ceil(dailyQuestionGoal/questionsPerSession)
   const estimatedSessionMinutes=Math.max(1,Math.ceil(questionsPerSession*plannedMinutesPerQuestion))
   const estimatedDailyMinutes=dailyQuestionGoal>0?Math.ceil(dailyQuestionGoal*plannedMinutesPerQuestion):0
 

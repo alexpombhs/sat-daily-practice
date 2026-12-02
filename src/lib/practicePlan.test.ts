@@ -31,6 +31,20 @@ describe('practice plan recommendations',()=>{
     expect(larger.remainingSessions).toBeGreaterThan(small.remainingSessions)
   })
 
+  it('honors a six-question session and a ten-question daily goal regardless of coverage or score',()=>{
+    const configured={...baseSettings,questionsPerSession:6}
+    for(const date of [undefined,isoDateFromToday(1),isoDateFromToday(3),isoDateFromToday(90)]){
+      const plan=buildPracticePlanRecommendation({...configured,targetExamDate:date},QUESTION_BANK,[],performance(1500))
+      expect(plan.questionsPerSession).toBe(6)
+      expect(plan.recommendedSessionsPerDay).toBe(2)
+      expect(plan.dailyQuestionGoal).toBe(10)
+      expect(plan.estimatedDailyMinutes).toBe(20)
+    }
+    const complete=buildPracticePlanRecommendation(configured,[],[],performance(1500))
+    expect(complete.remainingQuestions).toBe(0)
+    expect(complete.dailyQuestionGoal).toBe(10)
+  })
+
   it('compares the configured target score with the practice estimate',()=>{
     const plan=buildPracticePlanRecommendation(baseSettings,QUESTION_BANK,[],performance(1200,'math'))
     expect(plan.targetScore).toBe(1400)
@@ -74,8 +88,8 @@ describe('practice plan recommendations',()=>{
   it('does not increase sessions per day when the exam is tomorrow',()=>{
     const plan=buildPracticePlanRecommendation({...baseSettings,targetExamDate:isoDateFromToday(1)},QUESTION_BANK,[],performance(1200))
     expect(plan.daysRemaining).toBe(1)
-    expect(plan.recommendedSessionsPerDay).toBe(2)
-    expect(plan.estimatedDailyMinutes).toBe(40)
+    expect(plan.recommendedSessionsPerDay).toBe(1)
+    expect(plan.estimatedDailyMinutes).toBe(20)
     expect(plan.planPhase).toBe('final-review')
     expect(plan.practiceGuidance).toContain('Final review day')
   })
@@ -83,8 +97,8 @@ describe('practice plan recommendations',()=>{
   it('enters final review mode three days before the exam without adding volume',()=>{
     const plan=buildPracticePlanRecommendation({...baseSettings,targetExamDate:isoDateFromToday(3)},QUESTION_BANK,[],performance(1200))
     expect(plan.planPhase).toBe('final-review')
-    expect(plan.recommendedSessionsPerDay).toBe(2)
-    expect(plan.estimatedDailyMinutes).toBe(40)
+    expect(plan.recommendedSessionsPerDay).toBe(1)
+    expect(plan.estimatedDailyMinutes).toBe(20)
     expect(plan.practiceGuidance).toContain('Final 3-day review')
   })
 
@@ -115,6 +129,13 @@ describe('practice plan recommendations',()=>{
     expect(plan.recommendedSessionsPerDay).toBe(1)
   })
 
+
+  it('keeps legacy saved dates but never resurrects a removed or incomplete exam target',()=>{
+    expect(examTargetsFromSettings({...baseSettings,targetExamDate:'2026-12-05'})).toEqual([{label:'Exam',date:'2026-12-05'}])
+    expect(examTargetsFromSettings({...baseSettings,examTargets:[]})).toEqual([])
+    expect(examTargetsFromSettings({...baseSettings,examTargets:[{label:'SAT',date:''}]})).toEqual([])
+    expect(examTargetsFromSettings({...baseSettings,targetExamDate:undefined})).toEqual([])
+  })
 
   it('recognizes both valid exam dates and preserves entered official results',()=>{
     const settings={...baseSettings,examTargets:[

@@ -82,6 +82,24 @@ export function countFailedPracticeQuestions(settings:Settings,attempts:Attempt[
   return eligibleQuestions(settings,questions).filter(question=>failedIds.has(question.id)).length
 }
 
+// Daily goals fill from the entire eligible pool, independently of manual history filters.
+export function chooseDailyGoalQuestions(settings:Settings,attempts:Attempt[],random:()=>number=Math.random,questions:PracticeQuestion[]=QUESTION_BANK):PracticeQuestion[]{
+  const pool=eligibleQuestions(settings,questions)
+  const failedIds=failedQuestionIds(attempts,failedRecoveryTarget(settings))
+  const lastAttempt=new Map<string,number>()
+  for(const attempt of attempts){
+    const time=Date.parse(attempt.createdAt)
+    lastAttempt.set(attempt.questionId,Math.max(lastAttempt.get(attempt.questionId)??-Infinity,Number.isFinite(time)?time:0))
+  }
+  return pool.map(question=>({
+    question,
+    tier:!lastAttempt.has(question.id)?0:failedIds.has(question.id)?1:2,
+    last:lastAttempt.get(question.id)??0,
+    tie:random(),
+  })).sort((a,b)=>a.tier-b.tier||a.last-b.last||a.tie-b.tie)
+    .slice(0,Math.max(0,settings.questionsPerSession)).map(item=>item.question)
+}
+
 export function choosePracticeQuestions(settings:Settings,attempts:Attempt[],random:()=>number=Math.random,questions:PracticeQuestion[]=QUESTION_BANK):PracticeQuestion[]{
   const pool=practiceQuestionPool(settings,attempts,questions)
   const limit=Math.min(settings.questionsPerSession,pool.length)
