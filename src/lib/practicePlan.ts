@@ -90,9 +90,9 @@ export function buildPracticePlanRecommendation(settings:Settings,questions:Prac
 
   const plannedMinutesPerQuestion=Math.max(.25,settings.fallbackMinutesPerQuestion??2)
 
-  // Honor the configured session size: two sessions on every non-exam day.
-  const recommendedSessionsPerDay=isExamDay?0:2
-  const dailyQuestionGoal=recommendedSessionsPerDay*questionsPerSession
+  // Daily goal is independent of the configured practice session size.
+  const dailyQuestionGoal=isExamDay?0:10
+  const recommendedSessionsPerDay=Math.ceil(dailyQuestionGoal/questionsPerSession)
   const estimatedSessionMinutes=Math.max(1,Math.ceil(questionsPerSession*plannedMinutesPerQuestion))
   const estimatedDailyMinutes=dailyQuestionGoal>0?Math.ceil(dailyQuestionGoal*plannedMinutesPerQuestion):0
 
