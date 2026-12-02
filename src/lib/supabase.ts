@@ -74,10 +74,10 @@ async function currentUserId(){
   return data.session?.user.id??null
 }
 
-export async function loadUserSettings():Promise<Partial<Settings>|null>{
-  if(!supabase)return null
+export async function loadUserSettings(expectedUserId?:string):Promise<Partial<Settings>|null>{
+  if(!supabase)throw new Error('Settings connection unavailable')
   const userId=await currentUserId()
-  if(!userId)return null
+  if(!userId||(expectedUserId&&userId!==expectedUserId))throw new Error('Settings account changed')
   const {data,error}=await supabase.from('sat_user_settings')
     .select('settings')
     .eq('user_id',userId)
@@ -86,10 +86,10 @@ export async function loadUserSettings():Promise<Partial<Settings>|null>{
   return data?.settings?data.settings as Partial<Settings>:null
 }
 
-export async function saveUserSettings(settings:Settings){
-  if(!supabase)return false
+export async function saveUserSettings(settings:Settings,expectedUserId?:string){
+  if(!supabase)throw new Error('Settings connection unavailable')
   const userId=await currentUserId()
-  if(!userId)return false
+  if(!userId||(expectedUserId&&userId!==expectedUserId))throw new Error('Settings account changed')
   const {error}=await supabase.from('sat_user_settings').upsert({
     user_id:userId,
     settings,
