@@ -43,15 +43,16 @@ export default function StudyPlanCalendar({sessions,attempts,settings,recommenda
     month:view.month,
     sessions,
     attempts,
+    dailyQuestionGoal:recommendation.dailyQuestionGoal,
     recommendedSessionsPerDay:recommendation.recommendedSessionsPerDay,
     questionsPerSession:recommendation.questionsPerSession,
     today,
     examDate:settings.targetExamDate,
     examDates,
-  }),[view.year,view.month,sessions,attempts,recommendation.recommendedSessionsPerDay,recommendation.questionsPerSession,settings.targetExamDate,examDates])
+  }),[view.year,view.month,sessions,attempts,recommendation.dailyQuestionGoal,recommendation.recommendedSessionsPerDay,recommendation.questionsPerSession,settings.targetExamDate,examDates])
 
   const firstWeekday=new Date(view.year,view.month,1).getDay()
-  const targetQuestions=Math.max(0,recommendation.recommendedSessionsPerDay*recommendation.questionsPerSession)
+  const targetQuestions=recommendation.dailyQuestionGoal
   function moveMonth(delta:number){
     const next=new Date(view.year,view.month+delta,1)
     setView({year:next.getFullYear(),month:next.getMonth()})
