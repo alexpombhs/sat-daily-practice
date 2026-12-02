@@ -25,7 +25,7 @@ type Props={
   difficultyCounts:{all:number;easy:number;medium:number;advanced:number}
   newQuestionCount:number
   failedQuestionCount:number
-  onChange:(settings:Settings)=>void
+  onChange:(settings:Partial<Settings>)=>void
   onStart:()=>void
   recommendation:PracticePlanRecommendation
 }
@@ -40,7 +40,7 @@ export default function PracticeSetupPanel({settings,practiceTests,difficultyCou
   const filteredDifficultyCount=difficultyAll?difficultyCounts.all:difficultyLevels.reduce((sum,level)=>sum+difficultyCounts[level],0)
   const setDifficultyLevel=(level:QuestionDifficulty,checked:boolean)=>{
     const updated=checked?[...new Set([...difficultyLevels,level])]:difficultyLevels.filter(item=>item!==level)
-    onChange({...settings,difficulty:'all',difficultyLevels:updated})
+    onChange({difficulty:'all',difficultyLevels:updated})
   }
   const selectionMode=settings.selectionMode??'adaptive'
   const practiceTest=settings.practiceTest??'all'
@@ -50,7 +50,7 @@ export default function PracticeSetupPanel({settings,practiceTests,difficultyCou
   const answerFeedbackTiming=settings.answerFeedbackTiming??'end'
   const vocabularySettings={...DEFAULT_VOCABULARY_SETTINGS,...(settings.vocabulary??{})}
   const vocabularyDailyGoal=vocabularySettings.dailyGoal??20
-  const updateVocabularyDailyGoal=(dailyGoal:number)=>onChange({...settings,vocabulary:{
+  const updateVocabularyDailyGoal=(dailyGoal:number)=>onChange({vocabulary:{
     sources:vocabularySettings.sources,
     difficulty:vocabularySettings.difficulty,
     history:vocabularySettings.history,
@@ -71,11 +71,11 @@ export default function PracticeSetupPanel({settings,practiceTests,difficultyCou
   const setCategories=(values:PsatSelectableCategory[])=>{
     // Keep Subject independent: when both subjects are selected the user can
     // combine R&W and Math categories without switching filters repeatedly.
-    onChange({...settings,psatDomain:values.length?values:'all'})
+    onChange({psatDomain:values.length?values:'all'})
   }
   const setSubject=(mode:Settings['mode'])=>{
     const allowed=selectedCategories.filter(value=>value==='uncategorized'||mode==='both'||domainForId(value).subject===mode)
-    onChange({...settings,mode,psatDomain:allowed.length?allowed:'all'})
+    onChange({mode,psatDomain:allowed.length?allowed:'all'})
   }
   const subjectLabel=settings.mode==='both'?'Reading & Writing + Math':settings.mode==='english'?'Reading & Writing':'Math'
   const feedbackLabel=answerFeedbackTiming==='end'?'Answers at end':'Immediate feedback'
@@ -130,7 +130,7 @@ export default function PracticeSetupPanel({settings,practiceTests,difficultyCou
         <PracticeSettingField
           label="Practice test"
           helperText="Choose one test or mix all available questions."
-          control={<AlexDropdown id="practice-test" label="Question source" value={practiceTest} options={practiceTests} onChange={value=>onChange({...settings,practiceTest:value})}/>}
+          control={<AlexDropdown id="practice-test" label="Question source" value={practiceTest} options={practiceTests} onChange={value=>onChange({practiceTest:value})}/>}
         />
         <PracticeSettingField
           label="Subject"
@@ -140,7 +140,7 @@ export default function PracticeSetupPanel({settings,practiceTests,difficultyCou
         <PracticeSettingField
           label="Questions per session"
           helperText="Up to this many eligible questions will be included."
-          control={<AlexNumberField fullWidth label="Questions per session" value={settings.questionsPerSession} min={1} max={30} onChange={questionsPerSession=>onChange({...settings,questionsPerSession})}/>}
+          control={<AlexNumberField fullWidth label="Questions per session" value={settings.questionsPerSession} min={1} max={30} onChange={questionsPerSession=>onChange({questionsPerSession})}/>}
         />
         <PracticeSettingField
           label="Answer feedback"
@@ -152,7 +152,7 @@ export default function PracticeSetupPanel({settings,practiceTests,difficultyCou
             label="Show correct answers"
             value={answerFeedbackTiming}
             options={[{value:'end',label:'At the end of the session'},{value:'immediate',label:'After each question'}]}
-            onChange={answerFeedbackTiming=>onChange({...settings,answerFeedbackTiming})}
+            onChange={answerFeedbackTiming=>onChange({answerFeedbackTiming})}
           />}
         />
       </SettingsFieldGroup>
@@ -172,13 +172,13 @@ export default function PracticeSetupPanel({settings,practiceTests,difficultyCou
         <PracticeSettingField
           label="Question selection"
           helperText="Adaptive prioritizes unseen and weaker questions."
-          control={<AlexDropdown id="practice-selection-mode" label="Selection mode" value={selectionMode} options={[{value:'adaptive',label:'Adaptive'},{value:'random',label:'Random'}]} onChange={value=>onChange({...settings,selectionMode:value})}/>}
+          control={<AlexDropdown id="practice-selection-mode" label="Selection mode" value={selectionMode} options={[{value:'adaptive',label:'Adaptive'},{value:'random',label:'Random'}]} onChange={value=>onChange({selectionMode:value})}/>}
         />
         <PracticeSettingField
           label="Difficulty"
           helperText={`${filteredDifficultyCount} question${filteredDifficultyCount===1?'':'s'} match the current source, subject, and difficulty filters.`}
           control={<AlexBox sx={{display:'flex',flexWrap:{xs:'wrap',md:'nowrap'},gap:{xs:0,sm:.5},alignItems:'center',justifyContent:'space-between'}}>
-            <AlexCheckbox label="All" checked={difficultyAll} onChange={checked=>onChange({...settings,difficulty:'all',difficultyLevels:checked?['easy','medium','advanced']:[]})}/>
+            <AlexCheckbox label="All" checked={difficultyAll} onChange={checked=>onChange({difficulty:'all',difficultyLevels:checked?['easy','medium','advanced']:[]})}/>
             {(['easy','medium','advanced'] as QuestionDifficulty[]).map(level=>
               <AlexCheckbox key={level} checked={difficultyLevels.includes(level)} onChange={checked=>setDifficultyLevel(level,checked)} label={level[0].toUpperCase()+level.slice(1)}/>
             )}
@@ -193,7 +193,7 @@ export default function PracticeSetupPanel({settings,practiceTests,difficultyCou
             label="New questions only"
             checked={newOnly}
             disabled={!newQuestionCount&&!newOnly}
-            onChange={checked=>onChange({...settings,failedOnly:checked,failedEverOnly:checked?false:failedEverOnly})}
+            onChange={checked=>onChange({failedOnly:checked,failedEverOnly:checked?false:failedEverOnly})}
           />}
         />
         <PracticeSettingField
@@ -205,7 +205,7 @@ export default function PracticeSetupPanel({settings,practiceTests,difficultyCou
             label="Failed questions only"
             checked={failedEverOnly}
             disabled={!failedQuestionCount&&!failedEverOnly}
-            onChange={checked=>onChange({...settings,failedEverOnly:checked,failedOnly:checked?false:newOnly})}
+            onChange={checked=>onChange({failedEverOnly:checked,failedOnly:checked?false:newOnly})}
           />}
         />
         <PracticeSettingField
@@ -218,7 +218,7 @@ export default function PracticeSetupPanel({settings,practiceTests,difficultyCou
               value={failedRecoveryCorrectAnswers}
               min={1}
               max={5}
-              onChange={failedRecoveryCorrectAnswers=>onChange({...settings,failedRecoveryCorrectAnswers})}
+              onChange={failedRecoveryCorrectAnswers=>onChange({failedRecoveryCorrectAnswers})}
             />
           </AlexBox>}
         />
