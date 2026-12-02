@@ -11,7 +11,7 @@ import type {ExamTarget,Settings} from '../../types'
 type Props={settings:Settings;onChange:(settings:Settings)=>void}
 
 function normalizedTargets(settings:Settings):ExamTarget[]{
-  if(settings.examTargets?.length)return settings.examTargets
+  if(settings.examTargets!==undefined)return settings.examTargets
   return settings.targetExamDate?[{label:'Exam',date:settings.targetExamDate}]:[]
 }
 
@@ -23,7 +23,7 @@ export default function PracticeGoalSettings({settings,onChange}:Props){
     // on every keystroke prevents historical years such as 2025 being entered.
     const updated=next.map(target=>({...target}))
     const validDate=updated.find(target=>/^20\d{2}-\d{2}-\d{2}$/.test(target.date))?.date
-    onChange({...settings,examTargets:updated,targetExamDate:validDate??settings.targetExamDate})
+    onChange({...settings,examTargets:updated,targetExamDate:validDate})
   }
 
   return <AlexBox sx={{display:'grid',gap:2}}>
