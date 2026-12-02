@@ -33,7 +33,7 @@ type Props={
   recommendation:PracticePlanRecommendation
   activeSession?:ActiveSessionSummary|null
   sessionHistory?:LastSessionSummary[]
-  onChangeSettings:(settings:Settings)=>void
+  onChangeSettings:(settings:Partial<Settings>)=>void
   onStart:()=>void
   onResumeSession?:()=>void
   onEndSession?:()=>void

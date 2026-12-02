@@ -1,3 +1,5 @@
+import {useEffect,useState} from 'react'
+import {validTargetScore} from '../../lib/settingsPersistence'
 import AlexAccordion from '../atoms/AlexAccordion'
 import AlexBox from '../atoms/AlexBox'
 import AlexNumberField from '../atoms/AlexNumberField'
@@ -8,7 +10,7 @@ import PracticeSettingField from './PracticeSettingField'
 import SettingsFieldGroup from './SettingsFieldGroup'
 import type {ExamTarget,Settings} from '../../types'
 
-type Props={settings:Settings;onChange:(settings:Settings)=>void}
+type Props={settings:Settings;onChange:(settings:Partial<Settings>)=>void}
 
 function normalizedTargets(settings:Settings):ExamTarget[]{
   if(settings.examTargets!==undefined)return settings.examTargets
@@ -17,13 +19,21 @@ function normalizedTargets(settings:Settings):ExamTarget[]{
 
 export default function PracticeGoalSettings({settings,onChange}:Props){
   const examTargets=normalizedTargets(settings)
+  const [scoreDraft,setScoreDraft]=useState(settings.targetScore?.toString()??'')
+  useEffect(()=>setScoreDraft(settings.targetScore?.toString()??''),[settings.targetScore])
+  function commitScore(){
+    const score=Number(scoreDraft)
+    if(validTargetScore(score)){
+      if(score!==settings.targetScore)onChange({targetScore:score})
+    }else setScoreDraft(settings.targetScore?.toString()??'')
+  }
 
   function saveExamTargets(next:ExamTarget[]){
     // Keep order and draft date values while editing; sorting/remounting date inputs
     // on every keystroke prevents historical years such as 2025 being entered.
     const updated=next.map(target=>({...target}))
     const validDate=updated.find(target=>/^20\d{2}-\d{2}-\d{2}$/.test(target.date))?.date
-    onChange({...settings,examTargets:updated,targetExamDate:validDate})
+    onChange({examTargets:updated,targetExamDate:validDate})
   }
 
   return <AlexBox sx={{display:'grid',gap:2}}>
@@ -35,8 +45,8 @@ export default function PracticeGoalSettings({settings,onChange}:Props){
       />
       <PracticeSettingField
         label="Target score"
-        helperText="Your practice estimate is compared with this goal."
-        control={<AlexTextField fullWidth size="small" type="number" label="Target score" value={settings.targetScore??''} inputProps={{min:400,max:1600,step:10}} placeholder="e.g. 1400" onChange={event=>{const value=event.target.value;onChange({...settings,targetScore:value?Number(value):undefined})}}/>}
+        helperText="Your practice estimate is compared with this goal. Enter a valid score and press Enter or leave the field to save."
+        control={<AlexTextField fullWidth size="small" type="number" label="Target score" value={scoreDraft} inputProps={{min:400,max:1600,step:10}} placeholder="e.g. 1400" onChange={event=>setScoreDraft(event.target.value)} onBlur={commitScore} onKeyDown={event=>{if(event.key==='Enter'){event.preventDefault();commitScore()}}}/>}
       />
     </SettingsFieldGroup>
 
@@ -50,12 +60,12 @@ export default function PracticeGoalSettings({settings,onChange}:Props){
         <PracticeSettingField
           label="Question coverage"
           helperText="Percent of the available question bank you want to work through."
-          control={<AlexNumberField fullWidth label="Coverage %" value={settings.targetCoveragePercent??100} min={1} max={100} onChange={targetCoveragePercent=>onChange({...settings,targetCoveragePercent})}/>}
+          control={<AlexNumberField fullWidth label="Coverage %" value={settings.targetCoveragePercent??100} min={1} max={100} onChange={targetCoveragePercent=>onChange({targetCoveragePercent})}/>}
         />
         <PracticeSettingField
           label="Fallback pace"
           helperText="Used until there is enough timing history to estimate your actual pace."
-          control={<AlexNumberField fullWidth label="Minutes per question" value={settings.fallbackMinutesPerQuestion??2} min={.25} max={20} inputProps={{step:.25}} onChange={fallbackMinutesPerQuestion=>onChange({...settings,fallbackMinutesPerQuestion})}/>}
+          control={<AlexNumberField fullWidth label="Minutes per question" value={settings.fallbackMinutesPerQuestion??2} min={.25} max={20} inputProps={{step:.25}} onChange={fallbackMinutesPerQuestion=>onChange({fallbackMinutesPerQuestion})}/>}
         />
       </SettingsFieldGroup>
     </AlexAccordion>

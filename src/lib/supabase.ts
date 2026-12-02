@@ -1,6 +1,7 @@
 import {createClient,type User} from '@supabase/supabase-js'
 import type {ActivePracticeSession,Attempt,SessionSummary,Settings} from '../types'
 import type {VocabularyAttempt} from './vocabulary'
+import {persistSettingsPatch,type SettingsPatch} from './settingsPersistence'
 
 const DEFAULT_SUPABASE_URL='https://gnhmfhvvirpgawijsrej.supabase.co'
 const DEFAULT_SUPABASE_PUBLISHABLE_KEY='sb_publishable_TiLvsCcbJ6zdAvDcPuEZ6g_A0UrArMy'
@@ -86,16 +87,29 @@ export async function loadUserSettings(expectedUserId?:string):Promise<Partial<S
   return data?.settings?data.settings as Partial<Settings>:null
 }
 
-export async function saveUserSettings(settings:Settings,expectedUserId?:string){
+export async function saveUserSettings(patch:SettingsPatch,expectedUserId?:string){
   if(!supabase)throw new Error('Settings connection unavailable')
   const userId=await currentUserId()
   if(!userId||(expectedUserId&&userId!==expectedUserId))throw new Error('Settings account changed')
-  const {error}=await supabase.from('sat_user_settings').upsert({
-    user_id:userId,
-    settings,
-    updated_at:new Date().toISOString(),
-  },{onConflict:'user_id'})
-  if(error)throw error
+  await persistSettingsPatch(patch,async()=>{
+    if(await currentUserId()!==userId)throw new Error('Settings account changed')
+    const {data,error}=await supabase.from('sat_user_settings').select('settings,updated_at').eq('user_id',userId).maybeSingle()
+    if(error)throw error
+    return data?{settings:data.settings as Partial<Settings>,version:data.updated_at as string}:null
+  },async(snapshot,next)=>{
+    if(await currentUserId()!==userId)throw new Error('Settings account changed')
+    const updatedAt=new Date(Math.max(Date.now(),snapshot?Date.parse(snapshot.version)+1:0)).toISOString()
+    if(!snapshot){
+      const {error}=await supabase.from('sat_user_settings').insert({user_id:userId,settings:next,updated_at:updatedAt})
+      if(error?.code==='23505')return false
+      if(error)throw error
+      return true
+    }
+    const {data,error}=await supabase.from('sat_user_settings').update({settings:next,updated_at:updatedAt})
+      .eq('user_id',userId).eq('updated_at',snapshot.version).select('user_id')
+    if(error)throw error
+    return Boolean(data?.length)
+  })
   return true
 }
 
