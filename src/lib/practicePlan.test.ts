@@ -116,6 +116,13 @@ describe('practice plan recommendations',()=>{
   })
 
 
+  it('keeps legacy saved dates but never resurrects a removed or incomplete exam target',()=>{
+    expect(examTargetsFromSettings({...baseSettings,targetExamDate:'2026-12-05'})).toEqual([{label:'Exam',date:'2026-12-05'}])
+    expect(examTargetsFromSettings({...baseSettings,examTargets:[]})).toEqual([])
+    expect(examTargetsFromSettings({...baseSettings,examTargets:[{label:'SAT',date:''}]})).toEqual([])
+    expect(examTargetsFromSettings({...baseSettings,targetExamDate:undefined})).toEqual([])
+  })
+
   it('recognizes both valid exam dates and preserves entered official results',()=>{
     const settings={...baseSettings,examTargets:[
       {label:'PSAT',date:'2025-10-17',readingWritingScore:650,mathScore:720},
