@@ -38,6 +38,7 @@ import {loadSharedQuestionBank} from './lib/sharedQuestionBank'
 import {chooseDailyGoalQuestions,choosePracticeQuestions,countDifficultyQuestions,countFailedPracticeQuestions,countNewPracticeQuestions,formatDuration,summarizePerformance,summarizeSession} from './lib/practiceGamification'
 import {pathForView,viewFromPathname,type AppRouteView} from './lib/appRoutes'
 import {DEFAULT_SETTINGS} from './lib/storage'
+import {mergeSettingsPatch,type SettingsPatch} from './lib/settingsPersistence'
 import {abandonActiveSession,createActiveSession,getCurrentAuthUser,loadActiveSession,loadCloudHistory,loadUserSettings,saveActiveSessionProgress,saveActiveSessionQuestionOrder,saveUserSettings,subscribeToAuth,syncActiveAttempt,syncSession,type AuthUser} from './lib/supabase'
 import type {ActivePracticeSession,Attempt,PracticeQuestion,SessionSummary,Settings,SubjectMode} from './types'
 
@@ -68,6 +69,9 @@ export default function App(){
   const[settingsLoadError,setSettingsLoadError]=useState(false)
   const[settingsReload,setSettingsReload]=useState(0)
   const settingsSaveQueue=useRef<Promise<unknown>>(Promise.resolve())
+  const [settingsSaveStatus,setSettingsSaveStatus]=useState<'idle'|'saving'|'saved'|'error'>('idle')
+  const pendingSettings=useRef<{userId:string;patch:SettingsPatch}|null>(null)
+  const settingsOwner=useRef<string|null>(null)
   const[questionBank,setQuestionBank]=useState<PracticeQuestion[]>([])
   const[questionBankLoadState,setQuestionBankLoadState]=useState<'loading'|'ready'|'error'>('loading')
   const questionBankRetryUser=useRef<string|null>(null)
@@ -193,6 +197,9 @@ export default function App(){
   },[authUser?.id])
   useEffect(()=>{
     if(!authReady)return
+    settingsOwner.current=authUser?.id??null
+    pendingSettings.current=null
+    setSettingsSaveStatus('idle')
     if(!authUser){
       setSettings({...DEFAULT_SETTINGS})
       setSettingsCloudUser(null)
@@ -217,15 +224,36 @@ export default function App(){
     })()
     return()=>{cancelled=true}
   },[authReady,authUser?.id,settingsReload])
-  useEffect(()=>{
+  function flushSettings(userId:string){
+    setSettingsSaveStatus('saving')
+    settingsSaveQueue.current=settingsSaveQueue.current.catch(()=>{}).then(async()=>{
+      if(settingsOwner.current!==userId)return
+      const pending=pendingSettings.current
+      if(!pending||pending.userId!==userId)return
+      pendingSettings.current=null
+      try{
+        await saveUserSettings(pending.patch,userId)
+        if(settingsOwner.current===userId&&!pendingSettings.current)setSettingsSaveStatus('saved')
+      }catch(error){
+        if(settingsOwner.current===userId){
+          const newer=pendingSettings.current as {userId:string;patch:SettingsPatch}|null
+          pendingSettings.current={userId,patch:{...pending.patch,...(newer?.patch??{})}}
+          setSettingsSaveStatus('error')
+        }
+        console.warn('Supabase settings save failed',error)
+      }
+    })
+  }
+
+  function updateSettings(patch:SettingsPatch){
     if(!authUser||settingsCloudUser!==authUser.id)return
-    // Serialize writes: changing a test's date, label, and score quickly must
-    // never let an older Supabase response overwrite the latest settings.
-    settingsSaveQueue.current=settingsSaveQueue.current
-      .catch(error=>console.warn('Previous settings save failed',error))
-      .then(()=>saveUserSettings(settings,authUser.id))
-      .catch(error=>console.warn('Supabase settings save failed',error))
-  },[settings,authUser?.id,settingsCloudUser])
+    const userId=authUser.id
+    setSettings(previous=>mergeSettingsPatch(previous,patch) as Settings)
+    const previous=pendingSettings.current
+    pendingSettings.current={userId,patch:{...(previous?.userId===userId?previous.patch:{}),...patch}}
+    flushSettings(userId)
+  }
+
   useEffect(()=>{
     setReviewContentTab('question')
   },[i,reviewMode])
@@ -630,7 +658,7 @@ export default function App(){
       onSettings={()=>navigateTo('account')}
       contentBackground={background}
       showSignInPrompt={view!=='account'}
-    >{content}</AppSidebarLayout>
+    >{settingsSaveStatus==='error'&&authUser&&<AlexBox role="alert" sx={{p:1.5,bgcolor:'#FFF0E7'}}>Unable to save preferences. <AlexButton onClick={()=>flushSettings(authUser.id)}>Retry save</AlexButton></AlexBox>}{settingsSaveStatus==='saving'&&<AlexBox role="status" sx={{px:2,py:.5,fontSize:12}}>Saving preferences…</AlexBox>}{content}</AppSidebarLayout>
       <AlexConfirmDialog
         open={confirmFinishEarly}
         title="Finish practice early?"
@@ -859,7 +887,7 @@ export default function App(){
     sessionHistory={completedSessionHistory}
     onReviewSession={reviewPastSession}
     psatResults={settings.psatResults??[]}
-    onPsatResultsChange={psatResults=>setSettings(previous=>({...previous,psatResults}))}
+    onPsatResultsChange={psatResults=>updateSettings({psatResults})}
     onPracticeDomain={(domain:PsatDomainId)=>void beginPractice(domainForId(domain).subject,'all',undefined,undefined,false,{psatDomain:domain,failedOnly:false,failedEverOnly:false})}
   /></main>)
 
@@ -867,7 +895,7 @@ export default function App(){
     signedIn={Boolean(authUser)}
     onSignIn={()=>navigateTo('account')}
     preferences={settings.vocabulary}
-    onPreferencesChange={vocabulary=>setSettings(previous=>({...previous,vocabulary}))}
+    onPreferencesChange={vocabulary=>updateSettings({vocabulary})}
   />,'#F7F6F2')
 
   if(view==='question-bank')return withSidebar('question-bank',<QuestionBankReview questionsPdf={qpdf}/>,'#F7F6F2')
@@ -1086,7 +1114,7 @@ export default function App(){
       lastActivityAt:resumableSession.lastActivityAt,
     }:null}
     sessionHistory={completedSessionHistory}
-    onChangeSettings={setSettings}
+    onChangeSettings={updateSettings}
     onStart={()=>void beginPractice(settings.mode)}
     onResumeSession={resumeActiveSession}
     onEndSession={()=>void endResumableSession()}
