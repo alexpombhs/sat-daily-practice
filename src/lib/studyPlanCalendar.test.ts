@@ -31,6 +31,15 @@ function attempts(date:string,count:number,sessionId='active'):Attempt[]{
 }
 
 describe('study plan calendar',()=>{
+  it('uses the explicit daily target rather than rounding up to full sessions',()=>{
+    const days=buildStudyPlanCalendarDays({
+      year:2026,month:8,sessions:[],attempts:attempts('2026-09-13',10),
+      recommendedSessionsPerDay:2,questionsPerSession:6,dailyQuestionGoal:10,
+      today:new Date(2026,8,13,12),
+    })
+    expect(days[12]).toMatchObject({targetQuestionCount:10,status:'on-track'})
+  })
+
   it('marks days against the daily question target, independent of session count',()=>{
     const days=buildStudyPlanCalendarDays({
       year:2026,

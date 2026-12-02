@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest'
 import {QUESTION_BANK} from './questionBank'
-import {choosePracticeQuestions,countDifficultyQuestions,countFailedPracticeQuestions,countNewPracticeQuestions,formatDuration,practiceQuestionPool,summarizePerformance,summarizeSession} from './practiceGamification'
+import {chooseDailyGoalQuestions,choosePracticeQuestions,countDifficultyQuestions,countFailedPracticeQuestions,countNewPracticeQuestions,formatDuration,practiceQuestionPool,summarizePerformance,summarizeSession} from './practiceGamification'
 import type {Attempt,SessionSummary,Settings} from '../types'
 
 const settings:Settings={mode:'math',questionsPerSession:3,showExplanations:true,shuffle:true}
@@ -193,6 +193,31 @@ describe('choosePracticeQuestions',()=>{
     const attempts=math.map((question,index)=>attempt(question.id,true,index))
     const chosen=choosePracticeQuestions({...settings,questionsPerSession:1},attempts,()=>0)
     expect(chosen[0].id).toBe(math[0].id)
+  })
+})
+
+describe('chooseDailyGoalQuestions',()=>{
+  const questions=QUESTION_BANK.filter(q=>['math1-1','math1-2','math1-3','math1-4','math1-5'].includes(q.id))
+    .map(q=>({...q,difficulty:q.id==='math1-5'?'easy' as const:'medium' as const}))
+  const dailySettings:Settings={...settings,difficultyLevels:['medium','advanced'],failedOnly:true,failedEverOnly:true,selectionMode:'random'}
+
+  it('prioritizes unseen, then unmastered, then oldest seen, while preserving difficulty',()=>{
+    const history=[attempt('math1-1',true,0),attempt('math1-2',false,2),attempt('math1-3',true,1)]
+    expect(chooseDailyGoalQuestions(dailySettings,history,()=>0,questions).map(q=>q.id))
+      .toEqual(['math1-4','math1-2','math1-1'])
+  })
+
+  it('fills a session with seen questions when no eligible new questions remain',()=>{
+    const history=[attempt('math1-4',true,3),attempt('math1-2',true,1),attempt('math1-1',true,0),attempt('math1-3',true,2)]
+    expect(chooseDailyGoalQuestions(dailySettings,history,()=>0,questions).map(q=>q.id))
+      .toEqual(['math1-1','math1-2','math1-3'])
+    expect(chooseDailyGoalQuestions({...dailySettings,mode:'english'},history,()=>0,questions)).toEqual([])
+  })
+
+  it('treats recovered questions as seen rather than unmastered',()=>{
+    const history=[attempt('math1-1',true,0),attempt('math1-2',false,1),attempt('math1-2',true,2),attempt('math1-2',true,3),attempt('math1-3',false,4),attempt('math1-4',true,5)]
+    expect(chooseDailyGoalQuestions(dailySettings,history,()=>0,questions).map(q=>q.id))
+      .toEqual(['math1-3','math1-1','math1-2'])
   })
 })
 

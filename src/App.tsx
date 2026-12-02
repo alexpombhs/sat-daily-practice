@@ -35,7 +35,7 @@ import {failedQuestionIds} from './lib/questionMastery'
 import {singlePreTestQuestionSelection} from './lib/preTestPractice'
 import {estimateSectionPracticeScore} from './lib/performanceAnalytics'
 import {loadSharedQuestionBank} from './lib/sharedQuestionBank'
-import {choosePracticeQuestions,countDifficultyQuestions,countFailedPracticeQuestions,countNewPracticeQuestions,formatDuration,summarizePerformance,summarizeSession} from './lib/practiceGamification'
+import {chooseDailyGoalQuestions,choosePracticeQuestions,countDifficultyQuestions,countFailedPracticeQuestions,countNewPracticeQuestions,formatDuration,summarizePerformance,summarizeSession} from './lib/practiceGamification'
 import {pathForView,viewFromPathname,type AppRouteView} from './lib/appRoutes'
 import {DEFAULT_SETTINGS} from './lib/storage'
 import {abandonActiveSession,createActiveSession,getCurrentAuthUser,loadActiveSession,loadCloudHistory,loadUserSettings,saveActiveSessionProgress,saveActiveSessionQuestionOrder,saveUserSettings,subscribeToAuth,syncActiveAttempt,syncSession,type AuthUser} from './lib/supabase'
@@ -64,13 +64,15 @@ export default function App(){
   const[sidebarCollapsed,setSidebarCollapsed]=useState(false)
   const[authUser,setAuthUser]=useState<AuthUser|null>(null)
   const[authReady,setAuthReady]=useState(false)
-  const[settingsCloudReady,setSettingsCloudReady]=useState(false)
+  const[settingsCloudUser,setSettingsCloudUser]=useState<string|null>(null)
+  const[settingsLoadError,setSettingsLoadError]=useState(false)
+  const[settingsReload,setSettingsReload]=useState(0)
   const settingsSaveQueue=useRef<Promise<unknown>>(Promise.resolve())
   const[questionBank,setQuestionBank]=useState<PracticeQuestion[]>([])
   const[questionBankLoadState,setQuestionBankLoadState]=useState<'loading'|'ready'|'error'>('loading')
   const questionBankRetryUser=useRef<string|null>(null)
   const[resumableSession,setResumableSession]=useState<ActivePracticeSession|null>(null)
-  const[pendingPractice,setPendingPractice]=useState<{mode:SubjectMode;test:Settings['practiceTest'];questionIds?:string[];groups?:Array<{concept:string;questionIds:string[]}>;sessionOverrides?:Partial<Settings>}|null>(null)
+  const[pendingPractice,setPendingPractice]=useState<{mode:SubjectMode;test:Settings['practiceTest'];questionIds?:string[];groups?:Array<{concept:string;questionIds:string[]}>;sessionOverrides?:Partial<Settings>;dailyGoal?:boolean}|null>(null)
   const[sessionSettings,setSessionSettings]=useState<Settings|null>(null)
   const[replacingSession,setReplacingSession]=useState(false)
   const[confirmEndSession,setConfirmEndSession]=useState(false)
@@ -191,35 +193,37 @@ export default function App(){
     if(!authReady)return
     if(!authUser){
       setSettings({...DEFAULT_SETTINGS})
-      setSettingsCloudReady(false)
+      setSettingsCloudUser(null)
+    setSettingsLoadError(false)
       return
     }
     let cancelled=false
-    setSettingsCloudReady(false)
+    setSettingsCloudUser(null)
+    setSettingsLoadError(false)
+    const userId=authUser.id
     void (async()=>{
       try{
-        const cloudSettings=await loadUserSettings()
+        const cloudSettings=await loadUserSettings(userId)
         if(cancelled)return
         const nextSettings={...DEFAULT_SETTINGS,...(cloudSettings??{})}
         setSettings(nextSettings)
-        if(!cloudSettings)await saveUserSettings(nextSettings)
+        setSettingsCloudUser(userId)
       }catch(error){
+        if(!cancelled)setSettingsLoadError(true)
         console.warn('Supabase settings load failed',error)
-      }finally{
-        if(!cancelled)setSettingsCloudReady(true)
       }
     })()
     return()=>{cancelled=true}
-  },[authReady,authUser?.id])
+  },[authReady,authUser?.id,settingsReload])
   useEffect(()=>{
-    if(!authUser||!settingsCloudReady)return
+    if(!authUser||settingsCloudUser!==authUser.id)return
     // Serialize writes: changing a test's date, label, and score quickly must
     // never let an older Supabase response overwrite the latest settings.
     settingsSaveQueue.current=settingsSaveQueue.current
       .catch(error=>console.warn('Previous settings save failed',error))
-      .then(()=>saveUserSettings(settings))
+      .then(()=>saveUserSettings(settings,authUser.id))
       .catch(error=>console.warn('Supabase settings save failed',error))
-  },[settings,authUser?.id,settingsCloudReady])
+  },[settings,authUser?.id,settingsCloudUser])
   useEffect(()=>{
     setReviewContentTab('question')
   },[i,reviewMode])
@@ -306,20 +310,20 @@ export default function App(){
       return {id:session.id,endedAt:session.endedAt,correct:metrics.correct,total:metrics.total,accuracy:metrics.accuracy}
     })
 
-  async function beginPractice(nextMode:SubjectMode=settings.mode,nextPracticeTest=settings.practiceTest??'all',reviewQuestionIds?:string[],conceptGroups?:Array<{concept:string;questionIds:string[]}>,sessionConflictResolved=false,sessionOverrides:Partial<Settings>={}){
+  async function beginPractice(nextMode:SubjectMode=settings.mode,nextPracticeTest=settings.practiceTest??'all',reviewQuestionIds?:string[],conceptGroups?:Array<{concept:string;questionIds:string[]}>,sessionConflictResolved=false,sessionOverrides:Partial<Settings>={},dailyGoal=false){
     if(!authUser){
       window.alert('Sign in to practice so your progress stays identical across devices.')
       navigateTo('account')
       return
     }
     if(resumableSession&&!sessionConflictResolved){
-      setPendingPractice({mode:nextMode,test:nextPracticeTest,questionIds:reviewQuestionIds,groups:conceptGroups,sessionOverrides})
+      setPendingPractice({mode:nextMode,test:nextPracticeTest,questionIds:reviewQuestionIds,groups:conceptGroups,sessionOverrides,dailyGoal})
       return
     }
     const nextSettings={...settings,mode:nextMode,practiceTest:nextPracticeTest,...(reviewQuestionIds?{failedOnly:false,failedEverOnly:!conceptGroups?.length}: {}),...sessionOverrides}
     const nextQuestions=reviewQuestionIds
       ?reviewQuestionIds.map(id=>questionBank.find(q=>q.id===id)).filter((q):q is PracticeQuestion=>Boolean(q)).slice(0,nextSettings.questionsPerSession)
-      :choosePracticeQuestions(nextSettings,attempts,Math.random,questionBank)
+      :(dailyGoal?chooseDailyGoalQuestions:choosePracticeQuestions)(nextSettings,attempts,Math.random,questionBank)
     if(!nextQuestions.length){
       window.alert('No questions match these practice settings yet. Adjust the practice test, subject, or question-history filter.')
       navigateTo('settings')
@@ -415,7 +419,7 @@ export default function App(){
       if(resumableSession)await abandonActiveSession(resumableSession.id)
       setResumableSession(null)
       setPendingPractice(null)
-      await beginPractice(pending.mode,pending.test,pending.questionIds,pending.groups,true,pending.sessionOverrides)
+      await beginPractice(pending.mode,pending.test,pending.questionIds,pending.groups,true,pending.sessionOverrides,pending.dailyGoal)
     }catch(error){
       console.warn('Unable to replace unfinished session',error)
       setPendingPractice(null)
@@ -578,7 +582,7 @@ export default function App(){
 
   async function finish(){
     const activeSettings=sessionSettings??settings
-    const session:SessionSummary={id:sid,startedAt:started,endedAt:new Date().toISOString(),mode:activeSettings.mode,questionCount:qs.length,attempts:currentAttempts,dailyQuestionGoal:practiceRecommendation.questionsPerSession*practiceRecommendation.recommendedSessionsPerDay,settings:{...activeSettings}}
+    const session:SessionSummary={id:sid,startedAt:started,endedAt:new Date().toISOString(),mode:activeSettings.mode,questionCount:qs.length,attempts:currentAttempts,dailyQuestionGoal:practiceRecommendation.dailyQuestionGoal,settings:{...activeSettings}}
     try{
       await syncSession(session)
       setSessions(previous=>[...previous,session])
@@ -647,6 +651,10 @@ export default function App(){
     <div className="page-heading"><div><p className="eyebrow">Account</p><h1>Account & sync</h1></div></div>
     <AccountAuthPanel email={authUser?.email??null}/>
   </main>,'#F7F6F2')
+
+  if(authUser&&settingsCloudUser!==authUser.id)return withSidebar('dashboard',<main className="practice" role="status" style={{padding:24}}>
+    {settingsLoadError?<><p>Unable to load saved settings. Your cloud preferences have not been overwritten.</p><AlexButton onClick={()=>setSettingsReload(value=>value+1)}>Retry settings load</AlexButton></>:'Loading saved settings…'}
+  </main>)
 
   if(questionBankLoadState!=='ready')return withSidebar('dashboard',
     <main className="practice" role="status" aria-live="polite" style={{padding:24}}>
@@ -927,8 +935,8 @@ export default function App(){
               examLabel={practiceRecommendation.activeExamLabel}
               signedIn={Boolean(authUser)}
               vocabularyDailyTarget={settings.vocabulary?.dailyGoal??20}
-              onPracticeMath={()=>void beginPractice('math',settings.practiceTest??'all',undefined,undefined,false,{psatDomain:'all',failedOnly:true,failedEverOnly:false})}
-              onPracticeReadingWriting={()=>void beginPractice('english',settings.practiceTest??'all',undefined,undefined,false,{psatDomain:'all',failedOnly:true,failedEverOnly:false})}
+              onPracticeMath={()=>void beginPractice('math',settings.practiceTest??'all',undefined,undefined,false,{psatDomain:'all',failedOnly:false,failedEverOnly:false,selectionMode:'adaptive'},true)}
+              onPracticeReadingWriting={()=>void beginPractice('english',settings.practiceTest??'all',undefined,undefined,false,{psatDomain:'all',failedOnly:false,failedEverOnly:false,selectionMode:'adaptive'},true)}
               onPracticeVocabulary={()=>navigateTo('vocabulary')}
               onReviewFailed={startFailedReview}
             />
