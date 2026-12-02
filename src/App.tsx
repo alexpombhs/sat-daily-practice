@@ -580,7 +580,7 @@ export default function App(){
 
   async function finish(){
     const activeSettings=sessionSettings??settings
-    const session:SessionSummary={id:sid,startedAt:started,endedAt:new Date().toISOString(),mode:activeSettings.mode,questionCount:qs.length,attempts:currentAttempts,dailyQuestionGoal:practiceRecommendation.questionsPerSession*practiceRecommendation.recommendedSessionsPerDay,settings:{...activeSettings}}
+    const session:SessionSummary={id:sid,startedAt:started,endedAt:new Date().toISOString(),mode:activeSettings.mode,questionCount:qs.length,attempts:currentAttempts,dailyQuestionGoal:practiceRecommendation.dailyQuestionGoal,settings:{...activeSettings}}
     try{
       await syncSession(session)
       setSessions(previous=>[...previous,session])
