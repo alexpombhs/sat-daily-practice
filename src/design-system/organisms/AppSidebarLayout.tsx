@@ -26,7 +26,7 @@ type Props={
   showSignInPrompt?:boolean
 }
 
-export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onDashboard,onPractice,onVocabulary,onQuestionBank,onParsingIssues,onPerformance,onResources,onSettings,children,contentBackground='#FFFFFF',showSignInPrompt=true}:Props){
+export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onDashboard,onPractice,onVocabulary,onQuestionBank,onParsingIssues,onPerformance,onResources,onSettings,children,contentBackground='#FFF5E8',showSignInPrompt=true}:Props){
   const[user,setUser]=useState<AuthUser|null>(null)
   const[profile,setProfile]=useState<UserProfile|null>(null)
   const[mobileMenuOpen,setMobileMenuOpen]=useState(false)
@@ -68,7 +68,7 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
 
   const accountLabel=user?(profile?.displayName.trim()||user.email?.split('@')[0]||'Account'):'Sign in'
   const accountDetail=user?(profile?.grade?`Grade ${profile.grade}`:user.email??'Signed in'):''
-  const desktopSidebarWidth=collapsed?76:244
+  const desktopSidebarWidth=collapsed?72:244
 
   const closeAnd=(action:()=>void)=>()=>{setMobileMenuOpen(false);action()}
   const primaryDesktop=[
@@ -89,17 +89,17 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
     data-testid="app-layout"
     sx={{
       minHeight:'100dvh',
-      height:{xl:active==='dashboard'?'100dvh':'auto'},
+      height:{lg:active==='dashboard'?'100dvh':'auto'},
       maxHeight:{lg:active==='dashboard'?'100dvh':'none'},
       width:'100%',
       maxWidth:'100vw',
       overflowX:'hidden',
-      overflowY:{xl:active==='dashboard'?'hidden':'visible'},
+      overflowY:{lg:active==='dashboard'?'hidden':'visible'},
       bgcolor:contentBackground,
-      color:'#08275B',
+      color:'#17382E',
     }}
   >
-    <AlexBox sx={{display:{xs:'none',xl:'block'}}}>
+    <AlexBox sx={{display:{xs:'none',lg:'block'}}}>
       <SideNavigation
         variant="desktop"
         collapsed={collapsed}
@@ -115,7 +115,7 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
 
     <AlexBox sx={{
       display:'none',
-      '@media (min-width:768px) and (max-width:1535.98px)':{display:'block'},
+      '@media (min-width:768px) and (max-width:1199.98px)':{display:'block'},
     }}>
       <SideNavigation
         variant="tablet"
@@ -151,7 +151,7 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
       <AlexButtonBase
         onClick={()=>setMobileMenuOpen(true)}
         aria-label="Open navigation"
-        sx={{width:42,height:42,borderRadius:2,color:'#08275B'}}
+        sx={{width:42,height:42,borderRadius:2,color:'#17382E'}}
       >
         <Menu size={22}/>
       </AlexButtonBase>
@@ -160,16 +160,16 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
         aria-label="SAT dashboard"
         sx={{display:'grid',placeItems:'center',minWidth:0,px:1.2,py:.7,borderRadius:2}}
       >
-        <AlexText component="span" sx={{fontWeight:900,fontSize:16,color:'#08275B',lineHeight:1}}>SAT</AlexText>
-        <AlexText component="span" sx={{fontSize:9.5,color:'#667085',lineHeight:1.2,mt:.25}}>Practice</AlexText>
+        <AlexText component="span" sx={{fontWeight:900,fontSize:16,color:'#17382E',lineHeight:1}}>SAT</AlexText>
+        <AlexText component="span" sx={{fontSize:9.5,color:'#626D63',lineHeight:1.2,mt:.25}}>Practice</AlexText>
       </AlexButtonBase>
       <AlexButtonBase
         onClick={onSettings}
         aria-label={user?`${accountLabel} account`:'Sign in'}
         sx={{
           width:42,height:42,borderRadius:'50%',
-          bgcolor:user?'#E8F2FF':'#F2F4F7',
-          color:'#08275B',
+          bgcolor:user?'#E7F2EB':'#F2F4F7',
+          color:'#17382E',
           display:'grid',placeItems:'center',
         }}
       >
@@ -182,7 +182,7 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
       open={mobileMenuOpen}
       onClose={()=>setMobileMenuOpen(false)}
       ModalProps={{keepMounted:true}}
-      PaperProps={{sx:{width:'min(88vw,300px)',maxWidth:'100vw',bgcolor:'#08275B'}}}
+      PaperProps={{sx:{width:'min(88vw,300px)',maxWidth:'100vw',bgcolor:'#FFFFFF'}}}
     >
       <SideNavigation
         variant="drawer"
@@ -201,9 +201,9 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
       data-testid="app-content"
       sx={{
         minWidth:0,
-        width:{xs:'100%',xl:`calc(100% - ${desktopSidebarWidth}px)`},
-        ml:{xs:0,xl:`${desktopSidebarWidth}px`},
-        '@media (min-width:768px) and (max-width:1535.98px)':{
+        width:{xs:'100%',lg:`calc(100% - ${desktopSidebarWidth}px)`},
+        ml:{xs:0,lg:`${desktopSidebarWidth}px`},
+        '@media (min-width:768px) and (max-width:1199.98px)':{
           width:'calc(100% - 72px)',
           ml:'72px',
         },
@@ -211,29 +211,29 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
         height:{lg:active==='dashboard'?'100dvh':'auto'},
         overflowY:{lg:active==='dashboard'?'hidden':'visible'},
         px:{xs:1.25,sm:2.25,md:3,lg:3.5},
-        maxWidth:{xs:'100%',xl:'none'},
+        maxWidth:{xs:'100%',lg:'none'},
         pb:'calc(76px + env(safe-area-inset-bottom))',
         '@media (min-width:768px)':{pb:0},
         boxSizing:'border-box',
         overflowX:'hidden',
-        transition:{xl:'margin-left .18s ease, width .18s ease'},
+        transition:{lg:'margin-left .18s ease, width .18s ease'},
       }}
     >
       <AlexBox sx={{
         width:'100%',
         maxWidth:'100%',
         minWidth:0,
-        height:{xl:active==='dashboard'?'100%':'auto'},
+        height:{lg:active==='dashboard'?'100%':'auto'},
         mx:'auto',
         overflowX:'clip',
         '& > *':{width:'100%',maxWidth:'100%',minWidth:0,overflowX:'hidden'},
       }}>
         {showSignInPrompt&&authReady&&!user&&<AlexBox
           role="status"
-          sx={{display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:1.5,py:1.25,px:1.75,mt:1.5,mb:1.5,border:'1px solid #D9E7F8',borderRadius:2,bgcolor:'#F0F6FF'}}
+          sx={{display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:1.5,py:1.25,px:1.75,mt:1.5,mb:1.5,border:'1px solid #D9D0C1',borderRadius:2,bgcolor:'#F0F6FF'}}
         >
-          <AlexText sx={{fontSize:14,fontWeight:650,color:'#08275B'}}>Sign in to save your SAT practice progress and sync it across devices.</AlexText>
-          <AlexButtonBase onClick={onSettings} aria-label="Sign in to your account" sx={{px:2,py:1,minHeight:42,borderRadius:2,bgcolor:'#08275B',color:'#fff',fontWeight:800,'&:hover':{bgcolor:'#12477F'}}}>Sign in</AlexButtonBase>
+          <AlexText sx={{fontSize:14,fontWeight:650,color:'#17382E'}}>Sign in to save your SAT practice progress and sync it across devices.</AlexText>
+          <AlexButtonBase onClick={onSettings} aria-label="Sign in to your account" sx={{px:2,py:1,minHeight:42,borderRadius:2,bgcolor:'#17382E',color:'#fff',fontWeight:800,'&:hover':{bgcolor:'#195440'}}}>Sign in</AlexButtonBase>
         </AlexBox>}
         {children}
       </AlexBox>
@@ -289,9 +289,9 @@ function MobileNavButton({label,active,icon,onClick}:{label:string;active:boolea
       display:'flex',
       flexDirection:'column',
       gap:.35,
-      color:active?'#0B376D':'#667085',
-      bgcolor:active?'#F4F8FD':'transparent',
-      borderTop:active?'2px solid #0B376D':'2px solid transparent',
+      color:active?'#216650':'#626D63',
+      bgcolor:active?'#FFF0C8':'transparent',
+      borderTop:active?'2px solid #216650':'2px solid transparent',
     }}
   >
     {icon}
