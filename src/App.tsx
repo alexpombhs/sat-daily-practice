@@ -986,11 +986,11 @@ export default function App(){
             tone="quiet"
             aria-label="Edit practice plan"
             onClick={()=>navigateTo('settings')}
-            sx={{minWidth:20,width:20,height:20,p:0,display:'grid',placeItems:'center',m:0}}
+            sx={{minWidth:28,width:28,height:28,minHeight:28,p:0,display:'grid',placeItems:'center',m:0}}
           >
             <PenLine size={14}/>
           </AlexButton>}
-          sx={{flex:{xs:'0 0 auto',xl:'1 1 0'}}}
+          sx={{gap:1}}
         >
           {practiceRecommendation.isExamDay
             ?<AlexBox sx={{display:'flex',flexDirection:'column',justifyContent:'center',gap:.75,py:1.1}}>
@@ -1019,7 +1019,7 @@ export default function App(){
                 gridTemplateColumns:{xs:'28px minmax(0,1fr)',xl:'24px minmax(0,1fr)'},
                 alignItems:'center',
                 columnGap:1,
-                py:{xs:1,lg:'clamp(4px,.7dvh,8px)'},
+                py:{xs:1,lg:.5},
                 borderTop:index===0?'none':'1px dashed #DED5C8',
                 minWidth:0,
                 maxWidth:'100%',
