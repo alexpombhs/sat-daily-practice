@@ -948,8 +948,6 @@ export default function App(){
               sessions={sessions}
               dailyQuestions={practiceRecommendation.dailyQuestionGoal}
               failedQuestionCount={failedQuestionCount}
-              recommendationLabel={performance.recommendation?.label}
-              recommendationReason={performance.recommendation?.reason}
               isExamDay={practiceRecommendation.isExamDay}
               examLabel={practiceRecommendation.activeExamLabel}
               signedIn={Boolean(authUser)}
@@ -1012,7 +1010,7 @@ export default function App(){
             {[
               {label:'Session size',value:`${settings.questionsPerSession} questions`,icon:<Layers3 size={13}/>},
               {label:'Subjects',value:settings.mode==='both'?'Math & R&W':settings.mode==='math'?'Math':'R&W',icon:<BookOpen size={13}/>},
-              {label:'Focus',value:practiceRecommendation.focusLabel??'Balanced',icon:<Target size={13}/>},
+              {label:'Main focus',value:practiceRecommendation.focusLabel??'Balanced',icon:<Target size={13}/>},
               {label:'Vocabulary',value:`${settings.vocabulary?.dailyGoal??20} words`,icon:<ListChecks size={13}/>},
             ].map((item,index)=><AlexBox
               key={item.label}
