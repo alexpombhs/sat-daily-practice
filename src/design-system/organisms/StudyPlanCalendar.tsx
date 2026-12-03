@@ -61,7 +61,7 @@ export default function StudyPlanCalendar({sessions,attempts,settings,recommenda
   return <AlexSurface
     component="section"
     sx={{
-      p:2,
+      p:{xs:2,lg:'clamp(12px,1.6dvh,16px)'},
       border:'1px solid #DED5C8',
       borderRadius:'18px',
       boxShadow:'0 2px 3px rgba(23,56,46,.035), 0 7px 18px rgba(23,56,46,.045)',
@@ -105,7 +105,7 @@ export default function StudyPlanCalendar({sessions,attempts,settings,recommenda
     <AlexBox sx={{
       display:'grid',
       gridTemplateColumns:'repeat(7,minmax(0,1fr))',
-      gridAutoRows:'minmax(40px,1fr)',
+      gridAutoRows:{xs:'minmax(40px,1fr)',lg:'minmax(clamp(28px,3.6dvh,40px),1fr)'},
       columnGap:.2,
       rowGap:{xs:.35,xl:.2},
       width:'92%',
