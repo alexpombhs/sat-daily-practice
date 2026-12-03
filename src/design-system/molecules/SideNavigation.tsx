@@ -48,10 +48,11 @@ function NavItem({item,collapsed}:{item:Item;collapsed:boolean}){
         minHeight:44,
         px:collapsed?1:1.5,
         py:1.05,
-        borderRadius:1.6,
-        color:'#fff',
-        bgcolor:item.active?'#12477F':'transparent',
-        '&:hover':{bgcolor:'#12477F'},
+        borderRadius:999,
+        color:item.active?'#17382E':'#FFFFFF',
+        bgcolor:item.active?'#FFD36B':'transparent',
+        boxShadow:item.active?'0 2px 0 #FF795C':'none',
+        '&:hover':{bgcolor:item.active?'#FFD36B':'#12477F'},
       }}
     >
       {item.icon??defaultIcon(item.label)}
@@ -77,7 +78,8 @@ export default function SideNavigation({brand='SAT Practice',primary,secondary=[
       maxHeight:'100dvh',
       boxSizing:'border-box',
       bgcolor:'#08275B',
-      color:'#fff',
+      color:'#FFFFFF',
+      borderRight:'1px solid #08275B',
       display:'flex',
       flexDirection:'column',
       px:effectiveCollapsed?1:1.5,
@@ -95,9 +97,9 @@ export default function SideNavigation({brand='SAT Practice',primary,secondary=[
       <AlexButtonBase
         onClick={primary[0]?.onClick}
         aria-label={brand}
-        sx={{justifyContent:effectiveCollapsed?'center':'flex-start',gap:1.1,color:'#fff',fontWeight:600,px:effectiveCollapsed?.8:1.2,py:1.1,borderRadius:1.5,flex:1,minWidth:0}}
+        sx={{justifyContent:effectiveCollapsed?'center':'flex-start',gap:1.1,color:'#FFFFFF',fontWeight:600,px:effectiveCollapsed?.8:1.2,py:1.1,borderRadius:1.5,flex:1,minWidth:0}}
       >
-        <Sparkles size={18} color="#C9FF98"/>
+        <Sparkles size={18} color="#D45B40"/>
         {!effectiveCollapsed&&<AlexText component="span" sx={{fontWeight:600,color:'inherit'}}>{brand}</AlexText>}
       </AlexButtonBase>
 
@@ -117,7 +119,7 @@ export default function SideNavigation({brand='SAT Practice',primary,secondary=[
     {secondary.length>0&&<AlexBox sx={{mt:2.35}}>
       {!effectiveCollapsed&&<AlexBox sx={{display:'flex',alignItems:'center',gap:1.1,px:1.25,mb:1}}>
         <AlexText sx={{fontSize:10.5,letterSpacing:'.03em',whiteSpace:'nowrap',color:'#DCE7F7'}}>ADDITIONAL TOOLS</AlexText>
-        <AlexBox sx={{height:'1px',bgcolor:'#AFC2DD',flex:1}}/>
+        <AlexBox sx={{height:'1px',bgcolor:'#365780',flex:1}}/>
       </AlexBox>}
       <AlexStack spacing={.45}>{secondary.map(item=><NavItem item={item} collapsed={effectiveCollapsed} key={item.key}/>)}</AlexStack>
     </AlexBox>}
@@ -137,13 +139,13 @@ export default function SideNavigation({brand='SAT Practice',primary,secondary=[
             justifyContent:effectiveCollapsed?'center':'flex-start',
             gap:1.2,
             width:'100%',
-            color:'#fff',
+            color:'#FFFFFF',
           }}
         >
-          {signedIn?<AlexBox sx={{width:32,height:32,borderRadius:'50%',bgcolor:'#BDF3B0',display:'grid',placeItems:'center',color:'#08275B',fontWeight:600,flex:'0 0 auto'}}>{footerLabel.slice(0,1).toUpperCase()}</AlexBox>:<AlexBox sx={{width:32,height:32,borderRadius:'50%',bgcolor:'#12477F',display:'grid',placeItems:'center',color:'#fff',flex:'0 0 auto'}}><LogIn size={17}/></AlexBox>}
+          {signedIn?<AlexBox sx={{width:32,height:32,borderRadius:'50%',bgcolor:'#FCE1D5',display:'grid',placeItems:'center',color:'#17382E',fontWeight:600,flex:'0 0 auto'}}>{footerLabel.slice(0,1).toUpperCase()}</AlexBox>:<AlexBox sx={{width:32,height:32,borderRadius:'50%',bgcolor:'#FFD36B',display:'grid',placeItems:'center',color:'#17382E',flex:'0 0 auto'}}><LogIn size={17}/></AlexBox>}
           {!effectiveCollapsed&&<AlexBox sx={{minWidth:0,flex:1,textAlign:'left'}}>
             <AlexText sx={{fontSize:13.5,fontWeight:600,color:'inherit',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{signedIn?footerLabel:'Sign in'}</AlexText>
-            {signedIn&&footerDetail&&<AlexText sx={{fontSize:10.5,color:'#C9D7EA',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{footerDetail}</AlexText>}
+            {signedIn&&footerDetail&&<AlexText sx={{fontSize:10.5,color:'#DCE7F7',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{footerDetail}</AlexText>}
           </AlexBox>}
           {!effectiveCollapsed&&signedIn&&<Settings size={17}/>}
         </AlexButtonBase>
