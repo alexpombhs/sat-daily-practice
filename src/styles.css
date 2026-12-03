@@ -656,19 +656,29 @@ nav[aria-label="Mobile primary navigation"]{margin:0}
   --dashboard-columns:minmax(0,1fr);
   --dashboard-column-gap:20px;
   width:100%;max-width:1160px;margin:0 auto;
-  padding:28px 0 36px;min-height:0;height:auto;
+  padding:28px 0 32px;min-height:0;height:auto;
   display:flex;flex-direction:column;gap:24px;overflow:visible;
   font-size:14px;
 }
 .dashboard-top,.dashboard-bottom,.dashboard-bottom-left,.dashboard-bottom-right{
-  min-width:0;min-height:0;height:auto!important;overflow:visible;
+  min-width:0;min-height:0;overflow:visible;
 }
-.dashboard-bottom{display:grid!important;grid-template-columns:minmax(0,1fr);gap:20px!important;align-items:start!important}
-.dashboard-bottom-left>div,.dashboard-bottom-right{display:grid!important;grid-template-rows:auto auto!important;gap:20px!important;height:auto!important}
-.dashboard-bottom-right>div{height:auto!important}
+.dashboard-bottom{display:grid!important;grid-template-columns:minmax(0,1fr);gap:20px!important;align-items:stretch!important}
+.dashboard-bottom-left>div,.dashboard-bottom-right{display:grid!important;grid-template-rows:auto auto;gap:20px!important}
 @media(min-width:1200px){
-  .dashboard-shell{--dashboard-columns:minmax(0,1.45fr) minmax(280px,1fr)}
+  .dashboard-shell{
+    --dashboard-columns:minmax(0,1.45fr) minmax(280px,1fr);
+    min-height:100dvh;
+    display:grid;
+    grid-template-rows:auto minmax(min-content,1fr);
+  }
   .dashboard-bottom{grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr)}
+  .dashboard-bottom-left>div{flex:1;grid-template-rows:minmax(150px,0.8fr) minmax(min-content,1.2fr)}
+  .dashboard-bottom-left>div>div:last-child{display:flex;flex-direction:column}
+  .dashboard-bottom-left>div>div:last-child>div{flex:1}
+  .dashboard-bottom-right{grid-template-rows:minmax(min-content,1fr) auto}
+  .dashboard-bottom-right>div:first-child{display:flex;flex-direction:column}
+  .dashboard-bottom-right>div:first-child>section{flex:1}
 }
 @media(max-width:599.98px){.dashboard-shell{padding:16px 0 24px;gap:16px}.dashboard-bottom{gap:16px!important}}
 
@@ -885,8 +895,8 @@ nav[aria-label="Mobile primary navigation"]{margin:0}
 .card,.stat,.answer-panel,.question-panel,.question-bank-list,.question-bank-viewer{border-radius:18px;border-color:#DED5C8;box-shadow:0 2px 0 rgba(23,56,46,.08)}
 .page-heading h1,.question-bank-heading h1,.hero h1,.results h1{font-weight:800;color:#17382E}
 
-/* Dashboard must grow with its content. Keep the sidebar fixed and use the
-   document as the sole vertical scroll surface, including short viewports. */
+/* Keep the document as the dashboard's only vertical scroll surface.
+   A minimum height fills tall screens; intrinsic content can exceed it. */
 [data-dashboard-layout="true"],
 [data-dashboard-layout="true"] [data-testid="app-content"],
 [data-dashboard-layout="true"] [data-testid="app-content"] > div,
@@ -895,18 +905,9 @@ nav[aria-label="Mobile primary navigation"]{margin:0}
   max-height:none !important;
   overflow:visible !important;
 }
-[data-dashboard-layout="true"] .dashboard-shell {
-  display:block;
-  min-height:0;
-}
-[data-dashboard-layout="true"] .dashboard-top {
-  margin-bottom:24px;
-}
 [data-dashboard-layout="true"] .dashboard-bottom,
 [data-dashboard-layout="true"] .dashboard-bottom-left,
 [data-dashboard-layout="true"] .dashboard-bottom-right {
-  height:auto !important;
-  max-height:none !important;
   min-height:0;
   overflow:visible !important;
 }
