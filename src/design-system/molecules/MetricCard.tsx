@@ -25,7 +25,7 @@ export default function MetricCard({icon,label,value,tone='default',compact=fals
     valueFontSize={valueFontSize}
     sx={{
       height:compact?'100%':undefined,
-      minHeight:compact?180:undefined,
+      minHeight:compact?{xs:180,lg:150}:undefined,
       containerType:compact?'inline-size':undefined,
     }}
   />
