@@ -35,12 +35,12 @@ export default function StudyPlanHero({
       position:'relative',overflow:'hidden',border:'1px solid #17382E',borderRadius:'22px',
       bgcolor:'#FF795C',boxShadow:'0 3px 0 #17382E',
       p:0,display:'grid',gridTemplateColumns:{xs:'minmax(0,1fr)',lg:'var(--dashboard-columns)'},
-      gap:{xs:1.25,sm:1.5,lg:'var(--dashboard-column-gap)'},alignItems:'stretch',height:{xs:'auto',lg:'100%'},minHeight:0,
+      gap:0,alignItems:'stretch',height:'auto',minHeight:0,
     }}
   >
-    <AlexBox sx={{position:'relative',zIndex:1,p:{xs:2,sm:2.5,md:2,lg:2},display:'flex',flexDirection:'column',justifyContent:'center',minWidth:0,maxWidth:'100%',overflow:'hidden'}}>
+    <AlexBox sx={{position:'relative',zIndex:1,p:{xs:2.5,sm:3,lg:3.5},display:'flex',flexDirection:'column',justifyContent:'center',minWidth:0,maxWidth:'100%',overflow:'hidden'}}>
       <AlexText sx={{fontSize:dashboardTypography.eyebrow,textTransform:'uppercase',letterSpacing:'.12em',fontWeight:600,color:'#17382E'}}>Study plan</AlexText>
-      <AlexText component="h1" sx={{fontFamily:'inherit',fontSize:dashboardTypography.heroTitle,fontWeight:800,lineHeight:1.04,letterSpacing:'-.035em',mt:1,mb:1.5,color:'#17382E'}}>
+      <AlexText component="h1" sx={{fontFamily:'inherit',fontSize:dashboardTypography.heroTitle,fontWeight:850,lineHeight:1.12,letterSpacing:'-.035em',mt:1,mb:1.5,color:'#17382E'}}>
         Your SAT & PSAT practice plan
       </AlexText>
       <AlexText sx={{color:'#17382E',fontSize:dashboardTypography.heroBody,lineHeight:1.6,maxWidth:650}}>
@@ -48,8 +48,8 @@ export default function StudyPlanHero({
       </AlexText>
 
       <AlexBox sx={{display:'flex',gap:1,flexWrap:'wrap',mt:{xs:.55,sm:.7,lg:.8},flexDirection:{xs:'column',sm:'row'}}}>
-        <AlexButton fullWidth onClick={onChoosePracticeTest} sx={{width:{xs:'100%',sm:'auto'}}}>Choose a practice test</AlexButton>
-        <AlexButton fullWidth tone="secondary" onClick={onStartPractice} sx={{width:{xs:'100%',sm:'auto'},bgcolor:'#FFF5E8',borderColor:'#17382E',color:'#17382E'}}>Start {questionsPerSession} questions</AlexButton>
+        <AlexButton fullWidth tone="secondary" onClick={onChoosePracticeTest} sx={{width:{xs:'100%',sm:'auto'},bgcolor:'#FFF5E8',borderColor:'#17382E',color:'#17382E'}}>Choose a practice test</AlexButton>
+        <AlexButton fullWidth onClick={onStartPractice} sx={{width:{xs:'100%',sm:'auto'},bgcolor:'#17382E',color:'#FFFFFF'}}>Start {questionsPerSession} questions</AlexButton>
         {showPreTestReview&&<AlexButton fullWidth tone="secondary" onClick={onStartPreTestReview} sx={{width:{xs:'100%',sm:'auto'},bgcolor:'#FFF5E8',borderColor:'#17382E',color:'#17382E'}}>Pre-Test Review</AlexButton>}
       </AlexBox>
 
@@ -57,13 +57,13 @@ export default function StudyPlanHero({
 
     <AlexBox className="study-plan-metrics" sx={{
       display:'grid',
-      gridTemplateRows:{xs:'auto auto',lg:'minmax(0,1.2fr) minmax(0,.8fr)'},
+      gridTemplateRows:'auto auto',
       gap:{xs:.75,sm:1},
       position:'relative',
       zIndex:1,
       minHeight:0,
-      height:{xs:'auto',lg:'100%'},
-      p:{xs:1.1,sm:1.3,lg:1.2},
+      height:'auto',
+      p:{xs:2,sm:2.5},bgcolor:'#F8EFE2',borderLeft:{xs:'none',lg:'1px solid #17382E'},
       minWidth:0,maxWidth:'100%',overflow:'hidden',
     }}>
       <DashboardCard
@@ -145,7 +145,7 @@ export default function StudyPlanHero({
         sx={{pr:{xs:9,sm:11},'@container (max-width: 520px)':{pr:1.25}}}
       />
 
-      <AlexBox sx={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:{xs:.75,sm:1},minHeight:0,height:{lg:'100%'},minWidth:0,maxWidth:'100%'}}>
+      <AlexBox sx={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:{xs:.75,sm:1},minHeight:0,height:'auto',minWidth:0,maxWidth:'100%'}}>
         <DashboardCard
           tone="green"
           variant="compact"
