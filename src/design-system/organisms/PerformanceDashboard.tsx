@@ -157,9 +157,13 @@ export default function PerformanceDashboard({
   }}>
     <AlexBox sx={{
       display:'grid',
-      gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,145px),1fr))',
-      gap:2,
+      gridTemplateColumns:{xs:'repeat(2,minmax(0,1fr))',sm:'repeat(3,minmax(0,1fr))',lg:'repeat(5,minmax(0,1fr))'},
+      gap:{xs:1.5,lg:1.25},
+      alignItems:'stretch',
       minHeight:0,
+      '& > .MuiPaper-root':{minWidth:0,minHeight:0,p:{lg:1.25},containerType:'inline-size'},
+      '& > .MuiPaper-root > div:last-of-type > .MuiTypography-root':{fontSize:{lg:'clamp(16px,21cqi,27px)'},overflowWrap:'anywhere',fontVariantNumeric:'tabular-nums'},
+      '& > .MuiPaper-root > div:nth-of-type(2)':{minHeight:{lg:'2.4em'},alignItems:'flex-start'},
     }}>
       <MetricCard compact tone="blue" icon={<Target/>} label="Accuracy" value={hasHistory?`${summary.accuracy}%`:'—'}/>
       <MetricCard compact tone="cream" icon={<Clock3/>} label="Avg. time" value={hasHistory?formatMs(summary.averageMs):'—'}/>
