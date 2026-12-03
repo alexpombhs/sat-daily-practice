@@ -14,7 +14,7 @@ export const dashboardTypography={
 
 
 export const dashboardCardTokens={
-  radius:'8px',
+  radius:'18px',
   padding:{
     metric:{xs:1.5,sm:1.7,xl:1.8},
     hero:{xs:1.25,sm:1.4,xl:1.5},
@@ -39,22 +39,23 @@ export const dashboardCardTokens={
 export const alexTheme=createTheme({
   palette:{
     mode:'light',
-    primary:{main:'#0B376D',dark:'#08275B',light:'#E8F2FF'},
-    background:{default:'#F8F7F3',paper:'#FFFFFF'},
-    text:{primary:'#08275B',secondary:'#5E6F87'},
+    primary:{main:'#216650',dark:'#17382E',light:'#E7F2EB',contrastText:'#FFFFFF'},
+    secondary:{main:'#A8402B',contrastText:'#FFFFFF'},
+    background:{default:'#FFF5E8',paper:'#FFFFFF'},
+    text:{primary:'#17382E',secondary:'#626D63'},
     divider:'#D9D6CF'
   },
-  shape:{borderRadius:10},
+  shape:{borderRadius:16},
   typography:{
     fontFamily:'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
     button:{textTransform:'none',fontWeight:600},
-    h1:{fontWeight:600,letterSpacing:'-0.025em'},
-    h2:{fontWeight:600,letterSpacing:'-0.02em'}
+    h1:{fontWeight:800,letterSpacing:'-0.025em'},
+    h2:{fontWeight:800,letterSpacing:'-0.02em'}
   },
   components:{
-    MuiCssBaseline:{styleOverrides:{body:{backgroundColor:'#F8F7F3'}}},
+    MuiCssBaseline:{styleOverrides:{body:{backgroundColor:'#FFF5E8'}}},
     MuiButton:{defaultProps:{disableElevation:true},styleOverrides:{root:{borderRadius:999,minHeight:38,paddingInline:18}}},
-    MuiOutlinedInput:{styleOverrides:{root:{borderRadius:10,background:'#fff'}}},
+    MuiOutlinedInput:{styleOverrides:{root:{borderRadius:14,background:'#fff'}}},
     MuiFormLabel:{styleOverrides:{root:{fontWeight:600,color:'#344054'}}},
     MuiPaper:{styleOverrides:{root:{backgroundImage:'none'}}}
   }
