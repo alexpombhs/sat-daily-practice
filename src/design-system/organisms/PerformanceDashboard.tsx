@@ -158,12 +158,12 @@ export default function PerformanceDashboard({
     <AlexBox sx={{
       display:'grid',
       gridTemplateColumns:{xs:'repeat(2,minmax(0,1fr))',sm:'repeat(3,minmax(0,1fr))',lg:'repeat(5,minmax(0,1fr))'},
-      gap:{xs:1.5,lg:1.5},
+      gap:{xs:1.5,lg:1.75},
       alignItems:'stretch',
       minHeight:0,
-      '& > .MuiPaper-root':{minWidth:0,p:{lg:1.5}},
+      '& > .MuiPaper-root':{minWidth:0,p:{lg:1.5},justifyContent:'flex-start'},
     }}>
-      <MetricCard compact tone="blue" icon={<Target/>} label="Accuracy" value={hasHistory?`${summary.accuracy}%`:'—'}/>
+      <MetricCard compact featured tone="blue" icon={<Target/>} label="Accuracy" value={hasHistory?`${summary.accuracy}%`:'—'}/>
       <MetricCard compact tone="cream" icon={<Clock3/>} label="Avg. time" value={hasHistory?formatMs(summary.averageMs):'—'}/>
       <MetricCard compact tone="green" icon={<BarChart3/>} label="Questions seen" value={`${summary.questionsSeen}/${summary.totalQuestions}`}/>
       <MetricCard compact tone="peach" icon={<TrendingUp/>} label="7-day trend" value={weeklyScoreValue} valueColor={weeklyScoreColor}/>
