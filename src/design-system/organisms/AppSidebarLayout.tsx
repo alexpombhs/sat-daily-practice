@@ -183,7 +183,7 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
       open={mobileMenuOpen}
       onClose={()=>setMobileMenuOpen(false)}
       ModalProps={{keepMounted:true}}
-      PaperProps={{sx:{width:'min(88vw,300px)',maxWidth:'100vw',bgcolor:'#08275B'}}}
+      PaperProps={{sx:{width:'min(88vw,300px)',maxWidth:'100vw',bgcolor:'#17382E'}}}
     >
       <SideNavigation
         variant="drawer"
