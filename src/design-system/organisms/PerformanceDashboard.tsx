@@ -57,7 +57,7 @@ type Props={
 
 const chartTheme={
   text:{fontSize:12,fill:'#475467'},
-  axis:{ticks:{text:{fontSize:11,fill:'#667085'}},legend:{text:{fontSize:12,fill:'#475467'}}},
+  axis:{ticks:{text:{fontSize:11,fill:'#626D63'}},legend:{text:{fontSize:12,fill:'#475467'}}},
   grid:{line:{stroke:'#ECE8E1',strokeWidth:1}},
   tooltip:{container:{fontSize:12,borderRadius:8,boxShadow:'0 8px 30px rgba(16,24,40,.14)'}},
 }
@@ -129,7 +129,7 @@ export default function PerformanceDashboard({
   const latestDelta=summary.scoreTrend.length?summary.scoreTrend[summary.scoreTrend.length-1].delta:0
   const weeklyScoreValue=summary.weeklyScoreChange===null?'—':summary.weeklyScoreChange===0?'0':`${summary.weeklyScoreChange>0?'+':''}${summary.weeklyScoreChange}`
   const weeklyScoreColor=summary.weeklyScoreChange===null||summary.weeklyScoreChange===0
-    ?'#667085'
+    ?'#626D63'
     :summary.weeklyScoreChange>0?'#027A48':'#B42318'
   const progressDelta=summary.weeklyScoreChange??latestDelta
   const progressDirection=progressDelta<0?'down' as const:'up' as const
@@ -149,16 +149,16 @@ export default function PerformanceDashboard({
 
   if(compact)return <AlexBox sx={{
     display:'grid',
-    gridTemplateRows:{xs:'auto auto',xl:'minmax(0,73%) minmax(0,27%)'},
-    gap:{xs:1.5,sm:2.5,xl:1.25},
+    gridTemplateRows:'auto auto',
+    gap:2,
     minWidth:0,
     height:'100%',
 
   }}>
     <AlexBox sx={{
       display:'grid',
-      gridTemplateColumns:{xs:'repeat(2,minmax(0,1fr))',md:'repeat(3,minmax(0,1fr))',lg:'repeat(5,minmax(0,1fr))'},
-      gap:1,
+      gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,145px),1fr))',
+      gap:2,
       minHeight:0,
     }}>
       <MetricCard compact tone="blue" icon={<Target/>} label="Accuracy" value={hasHistory?`${summary.accuracy}%`:'—'}/>
@@ -191,8 +191,8 @@ export default function PerformanceDashboard({
 
   return <AlexBox>
     <AlexBox sx={{mb:1.5}}>
-      <AlexText component="h1" sx={{fontSize:{xs:25,md:30},fontWeight:650,lineHeight:1.2,color:'#08275B'}}>Performance</AlexText>
-      <AlexText sx={{fontSize:13,color:'#667085',mt:.35}}>Your progress and the skills to focus on next.</AlexText>
+      <AlexText component="h1" sx={{fontSize:{xs:25,md:30},fontWeight:650,lineHeight:1.2,color:'#17382E'}}>Performance</AlexText>
+      <AlexText sx={{fontSize:13,color:'#626D63',mt:.35}}>Your progress and the skills to focus on next.</AlexText>
     </AlexBox>
 
     {!compact&&<AlexBox sx={{mt:1.5}}><SectionPanel
@@ -238,15 +238,15 @@ export default function PerformanceDashboard({
           {label:'Avg. time',value:hasHistory?formatMs(summary.averageMs):'—'},
           {label:'Questions answered',value:String(answeredInRange)},
         ].map(item=><AlexBox key={item.label} sx={{p:{xs:1.5,sm:1.75},border:'1px solid #EAECF0',borderRadius:2,bgcolor:'#FAFBFC',minWidth:0}}>
-          <AlexText sx={{fontSize:12,color:'#667085',fontWeight:600}}>{item.label}</AlexText>
-          <AlexText sx={{mt:.35,fontSize:{xs:22,sm:26},lineHeight:1.1,fontWeight:600,color:'#08275B'}}>{item.value}</AlexText>
+          <AlexText sx={{fontSize:12,color:'#626D63',fontWeight:600}}>{item.label}</AlexText>
+          <AlexText sx={{mt:.35,fontSize:{xs:22,sm:26},lineHeight:1.1,fontWeight:600,color:'#17382E'}}>{item.value}</AlexText>
         </AlexBox>)}
       </AlexBox>
       {hasHistory&&summary.recommendation&&<AlexBox sx={{mt:1.5,p:{xs:1.5,sm:1.75},borderRadius:2,bgcolor:'#F7F5FF',border:'1px solid #E5E0FF',display:'grid',gridTemplateColumns:{xs:'1fr',sm:'auto minmax(0,1fr)'},gap:{xs:.4,sm:1.25},alignItems:'baseline'}}>
-        <AlexText sx={{fontSize:12,fontWeight:600,textTransform:'uppercase',letterSpacing:'.06em',color:'#6558F5'}}>Focus</AlexText>
+        <AlexText sx={{fontSize:12,fontWeight:600,textTransform:'uppercase',letterSpacing:'.06em',color:'#216650'}}>Focus</AlexText>
         <AlexBox sx={{minWidth:0}}>
-          <AlexText sx={{fontSize:14,fontWeight:600,color:'#08275B'}}>{summary.recommendation.label}</AlexText>
-          <AlexText sx={{fontSize:12.5,color:'#667085',mt:.25,lineHeight:1.45}}>{summary.recommendation.reason}</AlexText>
+          <AlexText sx={{fontSize:14,fontWeight:600,color:'#17382E'}}>{summary.recommendation.label}</AlexText>
+          <AlexText sx={{fontSize:12.5,color:'#626D63',mt:.25,lineHeight:1.45}}>{summary.recommendation.reason}</AlexText>
         </AlexBox>
       </AlexBox>}
     </SectionPanel></AlexBox>}
@@ -255,7 +255,7 @@ export default function PerformanceDashboard({
 
     {!hasHistory&&!compact&&<AlexSurface sx={{p:3.5,mt:2.5,border:'1px solid #E6E2DB'}}>
       <AlexText component="h2" sx={{fontSize:22,fontWeight:600,mb:1}}>No sessions in this range</AlexText>
-      <AlexText sx={{color:'#667085'}}>Choose a wider time frame or complete another practice session.</AlexText>
+      <AlexText sx={{color:'#626D63'}}>Choose a wider time frame or complete another practice session.</AlexText>
     </AlexSurface>}
 
     {hasHistory&&!compact&&<>
@@ -267,7 +267,7 @@ export default function PerformanceDashboard({
             xScale={{type:'point'}}
             yScale={{type:'linear',min:0,max:100,stacked:false,reverse:false}}
             curve="monotoneX"
-            colors={['#6558F5']}
+            colors={['#216650']}
             lineWidth={3}
             pointSize={8}
             pointBorderWidth={2}
@@ -304,11 +304,11 @@ export default function PerformanceDashboard({
       {scoreBasis&&<AlexAccordion
         sx={{mt:1.5}}
         summary={<AlexBox>
-          <AlexText sx={{fontSize:14,fontWeight:600,color:'#08275B'}}>Score prediction details</AlexText>
-          <AlexText sx={{fontSize:12.5,color:'#667085',mt:.15}}>How the rolling practice estimate is calculated</AlexText>
+          <AlexText sx={{fontSize:14,fontWeight:600,color:'#17382E'}}>Score prediction details</AlexText>
+          <AlexText sx={{fontSize:12.5,color:'#626D63',mt:.15}}>How the rolling practice estimate is calculated</AlexText>
         </AlexBox>}
       >
-        <AlexText sx={{fontSize:13,color:'#667085',lineHeight:1.6}}>
+        <AlexText sx={{fontSize:13,color:'#626D63',lineHeight:1.6}}>
           {scoreBasisText} Sessions 1–9 are provisional; session 10 starts the full rolling 10-session question-pool prediction. Each unique question is weighted equally by its success rate within that window. This is a practice trend, not an official College Board score.
         </AlexText>
       </AlexAccordion>}
@@ -316,8 +316,8 @@ export default function PerformanceDashboard({
       <AlexAccordion
         sx={{mt:1.5}}
         summary={<AlexBox>
-          <AlexText sx={{fontSize:14,fontWeight:600,color:'#08275B'}}>Section breakdown</AlexText>
-          <AlexText sx={{fontSize:12.5,color:'#667085',mt:.15}}>Accuracy and response time by section</AlexText>
+          <AlexText sx={{fontSize:14,fontWeight:600,color:'#17382E'}}>Section breakdown</AlexText>
+          <AlexText sx={{fontSize:12.5,color:'#626D63',mt:.15}}>Accuracy and response time by section</AlexText>
         </AlexBox>}
       >
         <AlexBox sx={{display:'grid',gridTemplateColumns:{xs:'1fr',xl:'1fr 1fr'},gap:2}}>
@@ -329,7 +329,7 @@ export default function PerformanceDashboard({
               margin={{top:10,right:20,bottom:52,left:54}}
               padding={0.36}
               valueScale={{type:'linear',min:0,max:100}}
-              colors={['#6558F5']}
+              colors={['#216650']}
               borderRadius={5}
               enableGridY
               enableLabel
@@ -365,8 +365,8 @@ export default function PerformanceDashboard({
       <AlexAccordion
         sx={{mt:1.5}}
         summary={<AlexBox>
-          <AlexText sx={{fontSize:14,fontWeight:600,color:'#08275B'}}>Question details</AlexText>
-          <AlexText sx={{fontSize:12.5,color:'#667085',mt:.15}}>Weakest questions, time per question, and detailed history</AlexText>
+          <AlexText sx={{fontSize:14,fontWeight:600,color:'#17382E'}}>Question details</AlexText>
+          <AlexText sx={{fontSize:12.5,color:'#626D63',mt:.15}}>Weakest questions, time per question, and detailed history</AlexText>
         </AlexBox>}
       >
         <AlexBox sx={{display:'grid',gridTemplateColumns:{xs:'1fr',xl:'1fr 1fr'},gap:2}}>
@@ -379,7 +379,7 @@ export default function PerformanceDashboard({
               margin={{top:10,right:34,bottom:48,left:92}}
               padding={0.28}
               valueScale={{type:'linear',min:0,max:100}}
-              colors={['#6558F5']}
+              colors={['#216650']}
               borderRadius={4}
               enableLabel
               label={value=>`${value.value}%`}
@@ -416,8 +416,8 @@ export default function PerformanceDashboard({
       {sessionHistory.length>0&&<AlexAccordion
         sx={{mt:1.5}}
         summary={<AlexBox>
-          <AlexText sx={{fontSize:14,fontWeight:600,color:'#08275B'}}>Session review</AlexText>
-          <AlexText sx={{fontSize:12.5,color:'#667085',mt:.15}}>Open any completed session in read-only review</AlexText>
+          <AlexText sx={{fontSize:14,fontWeight:600,color:'#17382E'}}>Session review</AlexText>
+          <AlexText sx={{fontSize:12.5,color:'#626D63',mt:.15}}>Open any completed session in read-only review</AlexText>
         </AlexBox>}
       >
         <AlexBox sx={{pt:1.75,borderTop:'1px solid #EAECF0'}}>
@@ -482,7 +482,7 @@ function PredictionPhaseLines({series}:{series:readonly any[]}){
 }
 
 function EmptyChart({message}:{message:string}){
-  return <AlexBox sx={{height:'100%',display:'grid',placeItems:'center',textAlign:'center',px:3}}><AlexText sx={{color:'#667085'}}>{message}</AlexText></AlexBox>
+  return <AlexBox sx={{height:'100%',display:'grid',placeItems:'center',textAlign:'center',px:3}}><AlexText sx={{color:'#626D63'}}>{message}</AlexText></AlexBox>
 }
 
 function formatMs(ms:number){
