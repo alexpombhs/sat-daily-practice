@@ -96,19 +96,21 @@ export default function DashboardCard({tone,featured=false,variant='metric',icon
       {trailing&&<AlexBox sx={{display:'grid',placeItems:'center',flex:'0 0 auto'}}>{trailing}</AlexBox>}
     </AlexBox>}
 
-    {value!==undefined&&<AlexBox sx={{display:'flex',alignItems:'center',gap:.35,minWidth:0,mt:variant==='metric'?'auto':0,pt:variant==='metric'?1:0,borderTop:variant==='metric'?'1px dashed #DED5C8':'none'}}>
+    {value!==undefined&&<AlexBox sx={{display:'flex',alignItems:'center',gap:.35,minWidth:0,mt:variant==='metric'?1.25:0,pt:variant==='metric'?2.25:0,borderTop:variant==='metric'?'1px solid #DED5C8':'none'}}>
       <AlexText component="div" sx={{
         fontFamily:'inherit',
-        fontSize:variant==='metric'?'clamp(17px,20cqi,28px)':valueFontSize??valueSize,
+        fontSize:variant==='metric'?(featured?'clamp(30px,40cqi,60px)':valueFontSize??'clamp(20px,24cqi,36px)'):valueFontSize??valueSize,
         fontVariantNumeric:'tabular-nums',
-        overflowWrap:'anywhere',
-        lineHeight:1,
-        letterSpacing:'-.02em',
-        fontWeight:800,
+        overflowWrap:variant==='metric'?'normal':'anywhere',
+        lineHeight:1.12,
+        letterSpacing:featured?'-.055em':'-.035em',
+        fontWeight:featured?900:800,
         color:valueColor??'#17382E',
         minWidth:0,
-        background:featured?'linear-gradient(177deg, transparent 68%, #A7DCC1 68%, #A7DCC1 93%, transparent 93%)':undefined,
-        pb:featured?.35:0,
+        position:'relative',
+        isolation:'isolate',
+        ...(featured?{'&::after':{content:'""',position:'absolute',left:'-2%',right:'-3%',bottom:'5%',height:'22%',bgcolor:'#A7DCC1',transform:'rotate(-3deg)',zIndex:-1}}:{}),
+        pb:featured?.5:0,
       }}>{value}</AlexText>
       {valueTrailing}
     </AlexBox>}
