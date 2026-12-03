@@ -38,7 +38,7 @@ export default function StudyPlanHero({
       gap:0,alignItems:'stretch',height:'auto',minHeight:0,
     }}
   >
-    <AlexBox sx={{position:'relative',zIndex:1,p:{xs:2.5,sm:3,lg:3.5},display:'flex',flexDirection:'column',justifyContent:'center',minWidth:0,maxWidth:'100%',overflow:'hidden'}}>
+    <AlexBox sx={{position:'relative',zIndex:1,p:{xs:2.5,sm:3,lg:'clamp(16px,2.5dvh,28px)'},display:'flex',flexDirection:'column',justifyContent:'center',minWidth:0,maxWidth:'100%',overflow:'hidden'}}>
       <AlexText sx={{fontSize:dashboardTypography.eyebrow,textTransform:'uppercase',letterSpacing:'.12em',fontWeight:600,color:'#17382E'}}>Study plan</AlexText>
       <AlexText component="h1" sx={{fontFamily:'inherit',fontSize:dashboardTypography.heroTitle,fontWeight:850,lineHeight:1.12,letterSpacing:'-.035em',mt:1,mb:1.5,color:'#17382E'}}>
         Your SAT & PSAT practice plan
@@ -63,7 +63,7 @@ export default function StudyPlanHero({
       zIndex:1,
       minHeight:0,
       height:'auto',
-      p:{xs:2,sm:2.5},bgcolor:'#F8EFE2',borderLeft:{xs:'none',lg:'1px solid #17382E'},
+      p:{xs:2,sm:2.5,lg:'clamp(12px,1.8dvh,20px)'},bgcolor:'#F8EFE2',borderLeft:{xs:'none',lg:'1px solid #17382E'},
       minWidth:0,maxWidth:'100%',overflow:'hidden',
     }}>
       <DashboardCard
