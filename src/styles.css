@@ -651,7 +651,7 @@ nav[aria-label="Mobile primary navigation"]{margin:0}
 
 
 /* Dashboard: mobile-first, viewport-contained composition ---------------- */
-/* Dashboard alone owns one viewport. Its children receive percentage rows. */
+/* Dashboard uses natural document scrolling, not viewport-percentage rows. */
 .dashboard-shell{
   --dashboard-columns:minmax(0,1fr);
   --dashboard-column-gap:20px;
@@ -884,3 +884,29 @@ nav[aria-label="Mobile primary navigation"]{margin:0}
 /* Warm editorial visual treatment; preserve existing practice layout and semantic feedback. */
 .card,.stat,.answer-panel,.question-panel,.question-bank-list,.question-bank-viewer{border-radius:18px;border-color:#DED5C8;box-shadow:0 2px 0 rgba(23,56,46,.08)}
 .page-heading h1,.question-bank-heading h1,.hero h1,.results h1{font-weight:800;color:#17382E}
+
+/* Dashboard must grow with its content. Keep the sidebar fixed and use the
+   document as the sole vertical scroll surface, including short viewports. */
+[data-dashboard-layout="true"],
+[data-dashboard-layout="true"] [data-testid="app-content"],
+[data-dashboard-layout="true"] [data-testid="app-content"] > div,
+[data-dashboard-layout="true"] .dashboard-shell {
+  height:auto !important;
+  max-height:none !important;
+  overflow:visible !important;
+}
+[data-dashboard-layout="true"] .dashboard-shell {
+  display:block;
+  min-height:0;
+}
+[data-dashboard-layout="true"] .dashboard-top {
+  margin-bottom:24px;
+}
+[data-dashboard-layout="true"] .dashboard-bottom,
+[data-dashboard-layout="true"] .dashboard-bottom-left,
+[data-dashboard-layout="true"] .dashboard-bottom-right {
+  height:auto !important;
+  max-height:none !important;
+  min-height:0;
+  overflow:visible !important;
+}
