@@ -9,6 +9,7 @@ export type DashboardCardVariant='metric'|'hero'|'compact'|'support'
 
 type Props={
   tone:DashboardCardTone
+  featured?:boolean
   variant?:DashboardCardVariant
   icon?:ReactNode
   title:string
@@ -33,7 +34,7 @@ const TONES:Record<DashboardCardTone,{bg:string;border:string;icon:string;title:
   white:{bg:'#FFFFFF',border:'#E4E7EC',icon:'#216650',title:'#5B6575'},
 }
 
-export default function DashboardCard({tone,variant='metric',icon,title,value,valueTrailing,subtitle,trailing,decoration,valueColor,valueFontSize,sx,children}:Props){
+export default function DashboardCard({tone,featured=false,variant='metric',icon,title,value,valueTrailing,subtitle,trailing,decoration,valueColor,valueFontSize,sx,children}:Props){
   const palette=TONES[tone]
   const iconBox=dashboardCardTokens.iconBox[variant]
   const iconSize=dashboardCardTokens.iconSize[variant]
@@ -50,7 +51,7 @@ export default function DashboardCard({tone,variant='metric',icon,title,value,va
     borderRadius:'10px',
     display:'grid',
     placeItems:'center',
-    bgcolor:variant==='metric'?palette.bg:'#F8EFE2',
+    bgcolor:variant==='metric'?'#FFFDF8':'#F8EFE2',
     border:variant==='metric'?'1px solid #DED5C8':'none',
     color:palette.icon,
     '& svg':{width:iconSize,height:iconSize},
@@ -61,10 +62,11 @@ export default function DashboardCard({tone,variant='metric',icon,title,value,va
     minWidth:0,
     minHeight:0,
     height:'100%',
-    border:`1px solid ${variant==='metric'?'#DED5C8':palette.border}`,
+    boxSizing:'border-box',
+    border:featured?'1.5px solid #17382E':`1px solid ${variant==='metric'||tone==='white'?'#DED5C8':palette.border}`,
     borderRadius:dashboardCardTokens.radius,
     bgcolor:variant==='metric'?'#FFFFFF':palette.bg,
-    boxShadow:'none',
+    boxShadow:featured?'0 3px 0 #FF795C, 0 10px 22px rgba(23,56,46,.09)':'0 2px 3px rgba(23,56,46,.035), 0 7px 18px rgba(23,56,46,.045)',
     p:dashboardCardTokens.padding[variant],
     display:'flex',
     flexDirection:'column',
@@ -102,9 +104,11 @@ export default function DashboardCard({tone,variant='metric',icon,title,value,va
         overflowWrap:'anywhere',
         lineHeight:1,
         letterSpacing:'-.02em',
-        fontWeight:750,
+        fontWeight:800,
         color:valueColor??'#17382E',
         minWidth:0,
+        background:featured?'linear-gradient(177deg, transparent 68%, #A7DCC1 68%, #A7DCC1 93%, transparent 93%)':undefined,
+        pb:featured?.35:0,
       }}>{value}</AlexText>
       {valueTrailing}
     </AlexBox>}
