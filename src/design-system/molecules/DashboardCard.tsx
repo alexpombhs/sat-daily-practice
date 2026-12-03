@@ -86,7 +86,8 @@ export default function DashboardCard({tone,featured=false,variant='metric',icon
       justifyContent:'space-between',
       gap:.6,
       minWidth:0,
-      minHeight:variant==='support'?20:undefined,
+      minHeight:variant==='support'?28:undefined,
+      flexShrink:0,
       width:'100%',
     }}>
       <AlexBox sx={{display:'flex',alignItems:'center',gap:.6,minWidth:0}}>
