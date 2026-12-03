@@ -1005,7 +1005,7 @@ export default function App(){
             </AlexBox>
             :<AlexBox sx={{
             display:'grid',
-            gridTemplateColumns:{xs:'minmax(0,1fr)',sm:'repeat(2,minmax(0,1fr))'},
+            gridTemplateColumns:'minmax(0,1fr)',
             columnGap:0,
             rowGap:0,
           }}>
@@ -1021,11 +1021,8 @@ export default function App(){
                 gridTemplateColumns:{xs:'28px minmax(0,1fr)',xl:'24px minmax(0,1fr)'},
                 alignItems:'center',
                 columnGap:1,
-                py:{xs:.65,xl:.38},
-                pl:{xs:0,xl:index%2===1?1.5:0},
-                pr:{xs:0,xl:index%2===0?1.5:0},
-                borderLeft:{xs:'none',xl:index%2===1?'1px solid #EEF1F4':'none'},
-                borderTop:index<2?'none':'1px solid #EEF1F4',
+                py:1,
+                borderTop:index===0?'none':'1px dashed #DED5C8',
                 minWidth:0,
                 maxWidth:'100%',
                 overflow:'hidden',
@@ -1058,10 +1055,9 @@ export default function App(){
                   fontWeight:800,
                   color:'#17382E',
                   minWidth:0,
-                  maxWidth:'48%',
-                  overflow:'hidden',
-                  textOverflow:'ellipsis',
-                  whiteSpace:'nowrap',
+                  maxWidth:'60%',
+                  overflowWrap:'anywhere',
+                  whiteSpace:'normal',
                   textAlign:'right',
                 }}>
                   {item.value}
