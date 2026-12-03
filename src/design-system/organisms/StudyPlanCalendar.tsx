@@ -62,7 +62,9 @@ export default function StudyPlanCalendar({sessions,attempts,settings,recommenda
     component="section"
     sx={{
       p:2,
-      border:'1px solid #E4E7EC',
+      border:'1px solid #DED5C8',
+      borderRadius:'18px',
+      boxShadow:'0 2px 3px rgba(23,56,46,.035), 0 7px 18px rgba(23,56,46,.045)',
       bgcolor:'#fff',
       minWidth:0,
       height:'auto',
@@ -74,7 +76,7 @@ export default function StudyPlanCalendar({sessions,attempts,settings,recommenda
     <AlexBox sx={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:1.25,mb:{xs:1.15,xl:.65}}}>
       <AlexBox sx={{display:'flex',alignItems:'center',gap:.75,minWidth:0}}>
         <CalendarDays size={16} color="#216650"/>
-        <AlexText sx={{fontSize:10.2,fontWeight:600,lineHeight:1.2,textTransform:'uppercase',letterSpacing:'.075em',color:'#5B6575'}}>Practice calendar</AlexText>
+        <AlexText sx={{fontSize:14,fontWeight:750,lineHeight:1.2,color:'#17382E'}}>Practice calendar</AlexText>
       </AlexBox>
       <AlexText sx={{fontSize:10.5,fontWeight:600,color:'#626D63',whiteSpace:'nowrap'}}>
         {targetQuestions>0?`${targetQuestions} questions/day`:'Flexible pace'}
@@ -103,12 +105,12 @@ export default function StudyPlanCalendar({sessions,attempts,settings,recommenda
     <AlexBox sx={{
       display:'grid',
       gridTemplateColumns:'repeat(7,minmax(0,1fr))',
-      gridAutoRows:'40px',
+      gridAutoRows:'minmax(40px,1fr)',
       columnGap:.2,
       rowGap:{xs:.35,xl:.2},
       width:'92%',
       mx:'auto',
-      flex:'0 0 auto',
+      flex:'1 0 auto',
       minHeight:0,
       alignItems:'center',
       alignContent:'stretch',
