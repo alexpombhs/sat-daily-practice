@@ -63,7 +63,7 @@ export default function DashboardCard({tone,variant='metric',icon,title,value,va
     border:`1px solid ${palette.border}`,
     borderRadius:dashboardCardTokens.radius,
     bgcolor:palette.bg,
-    boxShadow:'0 2px 0 rgba(23,56,46,.10)',
+    boxShadow:'none',
     p:dashboardCardTokens.padding[variant],
     display:'flex',
     flexDirection:'column',
@@ -123,8 +123,8 @@ export default function DashboardCard({tone,variant='metric',icon,title,value,va
       fontSize:dashboardTypography.cardTitle,
       lineHeight:1.2,
       fontWeight:750,
-      textTransform:'uppercase',
-      letterSpacing:'.075em',
+      textTransform:'none',
+      letterSpacing:'0',
     }}>{children}</AlexText>
   }
 }
