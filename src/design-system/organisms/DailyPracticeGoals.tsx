@@ -108,7 +108,7 @@ export default function DailyPracticeGoals({
   const daysToWeeklyStreak=Math.max(0,2-practicedDays)
 
   const actionSx={
-    width:28,height:28,border:'1px solid #D7E0EA',bgcolor:'#fff',color:'#0B376D',
+    width:28,height:28,border:'1px solid #D7E0EA',bgcolor:'#fff',color:'#216650',
     '&:hover':{bgcolor:'#F3F7FB'},
   }
 
@@ -116,10 +116,10 @@ export default function DailyPracticeGoals({
     <DashboardCard tone="white" variant="support" title="Today's goals">
       {noPracticeToday
         ?<AlexBox sx={{display:'grid',gap:.45}}>
-          <AlexText sx={isExamDay?{fontFamily:'Georgia, "Times New Roman", serif',fontSize:dashboardTypography.supportTitle,fontWeight:600,lineHeight:1,letterSpacing:'-.02em',color:'#08275B'}:{fontSize:dashboardTypography.supportBody,fontWeight:600,color:'#08275B'}}>
+          <AlexText sx={isExamDay?{fontFamily:'inherit',fontSize:dashboardTypography.supportTitle,fontWeight:600,lineHeight:1,letterSpacing:'-.02em',color:'#17382E'}:{fontSize:dashboardTypography.supportBody,fontWeight:600,color:'#17382E'}}>
             {isExamDay?`${examLabel??'Exam'} day`:'No practice planned'}
           </AlexText>
-          <AlexText sx={{fontSize:dashboardTypography.supportSecondary,color:'#667085',lineHeight:1.35}}>
+          <AlexText sx={{fontSize:dashboardTypography.supportSecondary,color:'#626D63',lineHeight:1.35}}>
             {isExamDay?'No practice is expected today. This day will not count as missed practice.':'Your current plan does not require practice today.'}
           </AlexText>
         </AlexBox>
@@ -152,7 +152,7 @@ export default function DailyPracticeGoals({
           {day.practiced?<Check size={16} strokeWidth={2.2}/>:<AlexText sx={{fontSize:{xs:13.5,lg:11.5,xl:10.5},fontWeight:day.isToday?700:400,color:'inherit'}}>{day.label}</AlexText>}
         </AlexBox>)}
       </AlexBox>
-      <AlexText sx={{fontSize:dashboardTypography.supportSecondary,fontWeight:400,lineHeight:1.2,color:'#667085',whiteSpace:{lg:'nowrap'},overflow:'hidden',textOverflow:'ellipsis'}}>
+      <AlexText sx={{fontSize:dashboardTypography.supportSecondary,fontWeight:400,lineHeight:1.2,color:'#626D63',whiteSpace:{lg:'nowrap'},overflow:'hidden',textOverflow:'ellipsis'}}>
         {weeklyQuestions} questions completed · {weeklyMinutes} minutes learned
       </AlexText>
     </DashboardCard>
