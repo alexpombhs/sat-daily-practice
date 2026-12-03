@@ -110,7 +110,7 @@ export default function StudyPlanCalendar({sessions,attempts,settings,recommenda
       rowGap:{xs:.35,xl:.2},
       width:'92%',
       mx:'auto',
-      flex:'1 0 auto',
+      flex:'1 1 auto',
       minHeight:0,
       alignItems:'center',
       alignContent:'stretch',
