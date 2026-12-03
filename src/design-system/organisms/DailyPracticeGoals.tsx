@@ -164,7 +164,7 @@ export default function DailyPracticeGoals({
 }
 
 function GoalRow({complete,label,value,children}:{complete:boolean;label:string;value:string;children:ReactNode}){
-  return <AlexBox sx={{display:'grid',gridTemplateColumns:{xs:'30px minmax(0,1fr) auto',xl:'24px minmax(0,1fr) auto'},alignItems:'center',columnGap:{xs:1.15,xl:.75},minWidth:0,py:1.15,borderBottom:'1px dashed #DED5C8','&:last-child':{borderBottom:0}}}>
+  return <AlexBox sx={{display:'grid',gridTemplateColumns:{xs:'30px minmax(0,1fr) auto',xl:'24px minmax(0,1fr) auto'},alignItems:'center',columnGap:{xs:1.15,xl:.75},minWidth:0,py:{xs:1.15,lg:'clamp(4px,.75dvh,9px)'},borderBottom:'1px dashed #DED5C8','&:last-child':{borderBottom:0}}}>
     <AlexBox aria-hidden="true" sx={{width:{xs:30,xl:24},height:{xs:30,xl:24},borderRadius:'50%',display:'grid',placeItems:'center',bgcolor:complete?'#E8F7EE':'#EEF2F7',color:complete?'#20935A':'#C7D1DF'}}>
       <Star size={17} fill="currentColor" strokeWidth={1.4}/>
     </AlexBox>
