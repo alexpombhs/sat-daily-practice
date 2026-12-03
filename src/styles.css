@@ -672,13 +672,23 @@ nav[aria-label="Mobile primary navigation"]{margin:0}
     display:grid;
     grid-template-rows:auto minmax(min-content,1fr);
   }
-  .dashboard-bottom{grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr)}
-  .dashboard-bottom-left>div{flex:1;grid-template-rows:minmax(150px,0.8fr) minmax(min-content,1.2fr)}
+  /* Shared row tracks: metrics and calendar share row one, support cards
+     and practice plan share row two. Subgrid keeps both edges aligned
+     without fixing the viewport height or clipping longer content. */
+  .dashboard-bottom{grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);grid-template-rows:minmax(min-content,1.35fr) minmax(min-content,1fr)}
+  .dashboard-bottom-left,.dashboard-bottom-right{display:grid!important;grid-row:1 / span 2;grid-template-rows:subgrid;gap:20px!important;min-height:0}
+  .dashboard-bottom-left{grid-column:1}
+  .dashboard-bottom-right{grid-column:2}
+  .dashboard-bottom-left>div{grid-row:1 / span 2;grid-template-rows:subgrid;min-height:0;height:auto!important}
   .dashboard-bottom-left>div>div:last-child{display:flex;flex-direction:column}
   .dashboard-bottom-left>div>div:last-child>div{flex:1}
-  .dashboard-bottom-right{grid-template-rows:minmax(min-content,1fr) auto}
-  .dashboard-bottom-right>div:first-child{display:flex;flex-direction:column}
-  .dashboard-bottom-right>div:first-child>section{flex:1}
+  .dashboard-bottom-right>div:first-child{display:flex;flex-direction:column;height:auto!important}
+  .dashboard-bottom-right>div:first-child>section{flex:1;min-height:0;height:100%}
+  @supports not (grid-template-rows:subgrid){
+    .dashboard-bottom{grid-template-rows:auto}
+    .dashboard-bottom-left,.dashboard-bottom-right{grid-row:auto;grid-template-rows:minmax(320px,auto) auto}
+    .dashboard-bottom-left>div{grid-row:1 / span 2;grid-template-rows:minmax(320px,auto) auto}
+  }
 }
 @media(max-width:599.98px){.dashboard-shell{padding:16px 0 24px;gap:16px}.dashboard-bottom{gap:16px!important}}
 
