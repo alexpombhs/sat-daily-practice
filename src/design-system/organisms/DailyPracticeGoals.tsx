@@ -123,7 +123,7 @@ export default function DailyPracticeGoals({
             {isExamDay?'No practice is expected today. This day will not count as missed practice.':'Your current plan does not require practice today.'}
           </AlexText>
         </AlexBox>
-        :<AlexBox sx={{display:'grid',gap:{xs:1.05,xl:.65}}}>
+        :<AlexBox sx={{display:'grid',gap:0}}>
           <GoalRow complete={questionsDone>=questionTarget} label="Practice questions" value={`${questionsDone}/${questionTarget}`}>
             <AlexIconButton label="Practice Math now" onClick={onPracticeMath} sx={actionSx}><Sigma size={15}/></AlexIconButton>
             <AlexIconButton label="Practice Reading & Writing now" onClick={onPracticeReadingWriting} sx={actionSx}><BookOpen size={15}/></AlexIconButton>
@@ -137,7 +137,7 @@ export default function DailyPracticeGoals({
         </AlexBox>}
     </DashboardCard>
 
-    <DashboardCard tone="white" variant="support" icon={<Flame/>} title={`${streak} day streak`}>
+    <DashboardCard tone="white" variant="support" icon={<Flame/>} title={`${streak} day streak`} sx={{gap:1.5}}> 
       <AlexText sx={{fontSize:dashboardTypography.supportBody,lineHeight:1.25,fontWeight:400,color:'#111'}}>
         {daysToWeeklyStreak>0?`${daysToWeeklyStreak} days left to start your weekly streak!`:'Your weekly streak is underway!'}
       </AlexText>
@@ -157,14 +157,14 @@ export default function DailyPracticeGoals({
       </AlexText>
     </DashboardCard>
 
-    <DashboardCard tone="white" variant="support" title="Recommended focus" value={recommendationLabel} sx={{display:{xs:'none',lg:'flex'}}}>
+    <DashboardCard tone="white" variant="support" title="Recommended focus" value={recommendationLabel} sx={{display:{xs:'none',lg:'flex'},borderTop:'5px solid #A7DCC1',gap:1.5}}>
       {recommendationReason&&<AlexText sx={{fontSize:dashboardTypography.supportBody,lineHeight:1.4,fontWeight:400,color:'#475467'}}>{recommendationReason}</AlexText>}
     </DashboardCard>
   </AlexBox>
 }
 
 function GoalRow({complete,label,value,children}:{complete:boolean;label:string;value:string;children:ReactNode}){
-  return <AlexBox sx={{display:'grid',gridTemplateColumns:{xs:'30px minmax(0,1fr) auto',xl:'24px minmax(0,1fr) auto'},alignItems:'center',columnGap:{xs:1.15,xl:.75},minWidth:0}}>
+  return <AlexBox sx={{display:'grid',gridTemplateColumns:{xs:'30px minmax(0,1fr) auto',xl:'24px minmax(0,1fr) auto'},alignItems:'center',columnGap:{xs:1.15,xl:.75},minWidth:0,py:1.15,borderBottom:'1px dashed #DED5C8','&:last-child':{borderBottom:0}}}>
     <AlexBox aria-hidden="true" sx={{width:{xs:30,xl:24},height:{xs:30,xl:24},borderRadius:'50%',display:'grid',placeItems:'center',bgcolor:complete?'#E8F7EE':'#EEF2F7',color:complete?'#20935A':'#C7D1DF'}}>
       <Star size={17} fill="currentColor" strokeWidth={1.4}/>
     </AlexBox>
