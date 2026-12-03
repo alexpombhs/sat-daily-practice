@@ -61,29 +61,29 @@ export default function StudyPlanCalendar({sessions,attempts,settings,recommenda
   return <AlexSurface
     component="section"
     sx={{
-      p:{xs:1.6,sm:1.75,xl:1.25},
+      p:2,
       border:'1px solid #E4E7EC',
       bgcolor:'#fff',
       minWidth:0,
-      height:{xs:'auto',lg:'100%'},
-      minHeight:{xs:420,lg:0},
+      height:'auto',
+      minHeight:0,
       display:'flex',
       flexDirection:'column',
     }}
   >
     <AlexBox sx={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:1.25,mb:{xs:1.15,xl:.65}}}>
       <AlexBox sx={{display:'flex',alignItems:'center',gap:.75,minWidth:0}}>
-        <CalendarDays size={16} color="#6558F5"/>
+        <CalendarDays size={16} color="#216650"/>
         <AlexText sx={{fontSize:10.2,fontWeight:600,lineHeight:1.2,textTransform:'uppercase',letterSpacing:'.075em',color:'#5B6575'}}>Practice calendar</AlexText>
       </AlexBox>
-      <AlexText sx={{fontSize:10.5,fontWeight:600,color:'#667085',whiteSpace:'nowrap'}}>
+      <AlexText sx={{fontSize:10.5,fontWeight:600,color:'#626D63',whiteSpace:'nowrap'}}>
         {targetQuestions>0?`${targetQuestions} questions/day`:'Flexible pace'}
       </AlexText>
     </AlexBox>
 
     <AlexBox sx={{display:'flex',alignItems:'center',justifyContent:'space-between',mb:{xs:1,xl:.55}}}>
       <AlexIconButton label="Previous month" onClick={()=>moveMonth(-1)}><ChevronLeft size={16}/></AlexIconButton>
-      <AlexText sx={{fontSize:11.5,fontWeight:600,letterSpacing:'.045em',color:'#08275B',textTransform:'uppercase'}}>
+      <AlexText sx={{fontSize:11.5,fontWeight:600,letterSpacing:'.045em',color:'#17382E',textTransform:'uppercase'}}>
         {monthTitle(view.year,view.month)}
       </AlexText>
       <AlexIconButton label="Next month" onClick={()=>moveMonth(1)}><ChevronRight size={16}/></AlexIconButton>
@@ -97,22 +97,22 @@ export default function StudyPlanCalendar({sessions,attempts,settings,recommenda
       mx:'auto',
       mb:{xs:.7,xl:.35},
     }}>
-      {WEEKDAYS.map((day,index)=><AlexText key={`${day}-${index}`} sx={{textAlign:'center',fontSize:9,fontWeight:600,color:'#667085'}}>{day}</AlexText>)}
+      {WEEKDAYS.map((day,index)=><AlexText key={`${day}-${index}`} sx={{textAlign:'center',fontSize:9,fontWeight:600,color:'#626D63'}}>{day}</AlexText>)}
     </AlexBox>
 
     <AlexBox sx={{
       display:'grid',
       gridTemplateColumns:'repeat(7,minmax(0,1fr))',
-      gridAutoRows:{xs:'44px',sm:'46px',lg:'minmax(0,1fr)'},
+      gridAutoRows:'40px',
       columnGap:.2,
       rowGap:{xs:.35,xl:.2},
       width:'92%',
       mx:'auto',
-      flex:{xs:'0 0 auto',lg:'1 1 0'},
+      flex:'0 0 auto',
       minHeight:0,
       alignItems:'center',
       alignContent:'stretch',
-      overflow:{xs:'visible',lg:'hidden'},
+      overflow:'visible',
     }}>
       {Array.from({length:firstWeekday},(_,index)=><AlexBox key={`empty-${index}`} aria-hidden="true"/>)}
       {days.map(day=>{
@@ -143,7 +143,7 @@ export default function StudyPlanCalendar({sessions,attempts,settings,recommenda
             variant={isExamDate?'star':'circle'}
             backgroundColor={style.bg}
             borderColor={style.border}
-            textColor={day.status==='neutral'?'#7A8495':'#08275B'}
+            textColor={day.status==='neutral'?'#7A8495':'#17382E'}
             isToday={isToday}
             marker={day.questionCount>0?'check':hasTrackedGoal&&day.status==='behind'?'close':undefined}
             tabIndex={0}
