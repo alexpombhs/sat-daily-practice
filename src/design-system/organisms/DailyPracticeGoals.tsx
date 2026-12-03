@@ -111,7 +111,7 @@ export default function DailyPracticeGoals({
   }
 
   return <AlexBox sx={{display:'grid',gridTemplateColumns:{xs:'minmax(0,1fr)',sm:'minmax(0,1.2fr) minmax(0,1fr)',lg:'minmax(0,1.2fr) minmax(0,1fr)'},gridTemplateRows:'auto',gap:2,minHeight:0,height:'100%',alignItems:'stretch'}}>
-    <DashboardCard tone="white" variant="support" title="Today's goals" sx={{gridColumn:{sm:1},justifyContent:'flex-start'}}> 
+    <DashboardCard tone="white" variant="support" title="Today's goals" sx={{gridColumn:{sm:1},gap:1,justifyContent:'flex-start'}}> 
       {noPracticeToday
         ?<AlexBox sx={{display:'grid',gap:.45}}>
           <AlexText sx={isExamDay?{fontFamily:'inherit',fontSize:dashboardTypography.supportTitle,fontWeight:600,lineHeight:1,letterSpacing:'-.02em',color:'#17382E'}:{fontSize:dashboardTypography.supportBody,fontWeight:600,color:'#17382E'}}>
@@ -137,11 +137,11 @@ export default function DailyPracticeGoals({
 
     <DashboardCard tone="white" variant="support" icon={<Flame/>} title={`${streak} day streak`} sx={{gap:1,gridColumn:{sm:2}}}> 
       <AlexText sx={{fontSize:dashboardTypography.supportBody,lineHeight:1.25,fontWeight:400,color:'#111'}}>
-        {daysToWeeklyStreak>0?`${daysToWeeklyStreak} days left to start your weekly streak!`:'Your weekly streak is underway!'}
+        {daysToWeeklyStreak>0?`${daysToWeeklyStreak} days left to start your weekly streak!`:'Your weekly practice streak is underway.'}
       </AlexText>
       <AlexBox sx={{display:'grid',gridTemplateColumns:'repeat(7,minmax(0,1fr))',gap:{xs:.45,lg:.35,xl:.45},alignItems:'center',width:'100%',minWidth:0}}>
         {weekDays.map(day=><AlexBox key={day.key} sx={{
-          width:'100%',aspectRatio:'1 / 1',maxWidth:{xs:36,lg:30,xl:28},justifySelf:'start',borderRadius:'5px',
+          width:'100%',aspectRatio:'1 / 1',maxWidth:36,justifySelf:'center',borderRadius:'5px',
           border:'1.5px solid',borderColor:day.practiced?'#A7C9B6':day.isToday?'#111':'#C8D1DE',
           bgcolor:day.practiced?'#E7F2EB':'#fff',
           color:day.practiced?'#216650':day.isToday?'#111':'#475467',
@@ -150,8 +150,8 @@ export default function DailyPracticeGoals({
           {day.practiced?<Check size={16} strokeWidth={2.2}/>:<AlexText sx={{fontSize:{xs:13.5,lg:11.5,xl:10.5},fontWeight:day.isToday?700:400,color:'inherit'}}>{day.label}</AlexText>}
         </AlexBox>)}
       </AlexBox>
-      <AlexText sx={{fontSize:dashboardTypography.supportSecondary,fontWeight:400,lineHeight:1.2,color:'#626D63',whiteSpace:'normal'}}>
-        {weeklyQuestions} questions completed · {weeklyMinutes} minutes learned
+      <AlexText sx={{fontSize:dashboardTypography.supportSecondary,fontWeight:400,lineHeight:1.4,color:'#626D63',whiteSpace:'normal',borderTop:'1px dashed #DED5C8',pt:1,mt:1}}>
+        {weeklyQuestions} questions completed · {weeklyMinutes} minutes practiced
       </AlexText>
     </DashboardCard>
 
@@ -160,7 +160,7 @@ export default function DailyPracticeGoals({
 }
 
 function GoalRow({complete,label,value,children}:{complete:boolean;label:string;value:string;children:ReactNode}){
-  return <AlexBox sx={{display:'grid',gridTemplateColumns:{xs:'30px minmax(0,1fr) auto',xl:'24px minmax(0,1fr) auto'},alignItems:'center',columnGap:{xs:1.15,xl:.75},minWidth:0,py:{xs:1.15,lg:'clamp(4px,.75dvh,9px)'},borderBottom:'1px dashed #DED5C8','&:last-child':{borderBottom:0}}}>
+  return <AlexBox sx={{display:'grid',gridTemplateColumns:{xs:'30px minmax(0,1fr) auto',xl:'24px minmax(0,1fr) auto'},alignItems:'center',columnGap:{xs:1.15,xl:.75},minWidth:0,py:{xs:1,lg:.65},borderBottom:'1px dashed #DED5C8','&:last-child':{borderBottom:0}}}>
     <AlexBox aria-hidden="true" sx={{width:{xs:30,xl:24},height:{xs:30,xl:24},borderRadius:'50%',display:'grid',placeItems:'center',bgcolor:complete?'#E8F7EE':'#EEF2F7',color:complete?'#20935A':'#C7D1DF'}}>
       <Star size={17} fill="currentColor" strokeWidth={1.4}/>
     </AlexBox>
