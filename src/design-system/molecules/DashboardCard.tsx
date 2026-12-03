@@ -24,13 +24,13 @@ type Props={
 }
 
 const TONES:Record<DashboardCardTone,{bg:string;border:string;icon:string;title:string}>={
-  blue:{bg:'#EEF6FF',border:'#D8E9FB',icon:'#286BA9',title:'#5B6575'},
+  blue:{bg:'#E7F2EB',border:'#CDDCD0',icon:'#216650',title:'#445A4C'},
   cream:{bg:'#FFF9E8',border:'#F2E4B8',icon:'#8A6818',title:'#5B6575'},
   green:{bg:'#EEFAE9',border:'#D8EDD0',icon:'#4E7C3E',title:'#5B6575'},
-  peach:{bg:'#FFF1E8',border:'#F1DDD0',icon:'#A65D32',title:'#5B6575'},
+  peach:{bg:'#FCE1D5',border:'#E8C0AF',icon:'#9D4933',title:'#445A4C'},
   lavender:{bg:'#F5EEFF',border:'#E5D8F8',icon:'#7553A4',title:'#66428A'},
-  yellow:{bg:'#FFF9DD',border:'#F2E4B8',icon:'#6B5A12',title:'#6B5A12'},
-  white:{bg:'#FFFFFF',border:'#E4E7EC',icon:'#6558F5',title:'#5B6575'},
+  yellow:{bg:'#FFF5E8',border:'#DED5C8',icon:'#17382E',title:'#445A4C'},
+  white:{bg:'#FFFFFF',border:'#E4E7EC',icon:'#216650',title:'#5B6575'},
 }
 
 export default function DashboardCard({tone,variant='metric',icon,title,value,valueTrailing,subtitle,trailing,decoration,valueColor,valueFontSize,sx,children}:Props){
@@ -63,7 +63,7 @@ export default function DashboardCard({tone,variant='metric',icon,title,value,va
     border:`1px solid ${palette.border}`,
     borderRadius:dashboardCardTokens.radius,
     bgcolor:palette.bg,
-    boxShadow:'none',
+    boxShadow:'0 2px 0 rgba(23,56,46,.10)',
     p:dashboardCardTokens.padding[variant],
     display:'flex',
     flexDirection:'column',
@@ -95,19 +95,19 @@ export default function DashboardCard({tone,variant='metric',icon,title,value,va
 
     {value!==undefined&&<AlexBox sx={{display:'flex',alignItems:'center',gap:.35,minWidth:0}}>
       <AlexText component="div" sx={{
-        fontFamily:'Georgia, "Times New Roman", serif',
+        fontFamily:'inherit',
         fontSize:valueFontSize??valueSize,
         lineHeight:1,
         letterSpacing:'-.02em',
-        fontWeight:600,
-        color:valueColor??'#08275B',
+        fontWeight:750,
+        color:valueColor??'#17382E',
         minWidth:0,
       }}>{value}</AlexText>
       {valueTrailing}
     </AlexBox>}
 
     {subtitle!==undefined&&<AlexText component="div" sx={{
-      color:'#667085',
+      color:'#626D63',
       fontSize:dashboardTypography.supportBody,
       lineHeight:1.35,
       minWidth:0,
@@ -122,7 +122,7 @@ export default function DashboardCard({tone,variant='metric',icon,title,value,va
       color:palette.title,
       fontSize:dashboardTypography.cardTitle,
       lineHeight:1.2,
-      fontWeight:600,
+      fontWeight:750,
       textTransform:'uppercase',
       letterSpacing:'.075em',
     }}>{children}</AlexText>
