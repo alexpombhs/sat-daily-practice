@@ -112,7 +112,7 @@ export default function DailyPracticeGoals({
     '&:hover':{bgcolor:'#F3F7FB'},
   }
 
-  return <AlexBox sx={{display:'grid',gridTemplateColumns:{xs:'repeat(auto-fit,minmax(min(100%,260px),1fr))',lg:'repeat(3,minmax(0,1fr))'},gap:1.5,minHeight:0,height:'100%',alignItems:'stretch'}}>
+  return <AlexBox sx={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,220px),1fr))',gap:2,minHeight:0,height:'100%',alignItems:'stretch'}}>
     <DashboardCard tone="white" variant="support" title="Today's goals">
       {noPracticeToday
         ?<AlexBox sx={{display:'grid',gap:.45}}>
