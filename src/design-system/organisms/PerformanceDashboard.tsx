@@ -164,8 +164,8 @@ export default function PerformanceDashboard({
       '& > .MuiPaper-root':{minWidth:0,p:{lg:1.5},justifyContent:'flex-start'},
     }}>
       <MetricCard compact featured tone="blue" icon={<Target/>} label="Accuracy" value={hasHistory?`${summary.accuracy}%`:'—'}/>
-      <MetricCard compact tone="cream" icon={<Clock3/>} label="Avg. time" value={hasHistory?formatMs(summary.averageMs):'—'}/>
-      <MetricCard compact tone="green" icon={<BarChart3/>} label="Questions seen" value={`${summary.questionsSeen}/${summary.totalQuestions}`}/>
+      <MetricCard compact tone="cream" icon={<Clock3/>} label="Avg. time" value={hasHistory?formatMs(summary.averageMs):'—'} valueFontSize="clamp(20px,25cqi,34px)"/>
+      <MetricCard compact tone="green" icon={<BarChart3/>} label="Questions seen" value={`${summary.questionsSeen}/${summary.totalQuestions}`} valueFontSize="clamp(18px,22cqi,34px)"/>
       <MetricCard compact tone="peach" icon={<TrendingUp/>} label="7-day trend" value={weeklyScoreValue} valueColor={weeklyScoreColor}/>
       <MetricCard
         compact
@@ -174,7 +174,7 @@ export default function PerformanceDashboard({
         label="Overall progress"
         value={progressWord}
         valueColor={progressColor}
-        valueFontSize={22}
+        valueFontSize="clamp(20px,25cqi,34px)"
       />
       {summary.recommendation&&<DashboardCard
         tone="white"
