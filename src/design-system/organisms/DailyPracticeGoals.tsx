@@ -144,20 +144,20 @@ export default function DailyPracticeGoals({
       <AlexBox sx={{display:'grid',gridTemplateColumns:'repeat(7,minmax(0,1fr))',gap:{xs:.45,lg:.35,xl:.45},alignItems:'center',width:'100%',minWidth:0}}>
         {weekDays.map(day=><AlexBox key={day.key} sx={{
           width:'100%',aspectRatio:'1 / 1',maxWidth:{xs:36,lg:30,xl:28},justifySelf:'start',borderRadius:'5px',
-          border:'1.5px solid',borderColor:day.practiced?'#B38CFF':day.isToday?'#111':'#C8D1DE',
-          bgcolor:day.practiced?'#F7F2FF':'#fff',
-          color:day.practiced?'#6F35E8':day.isToday?'#111':'#475467',
+          border:'1.5px solid',borderColor:day.practiced?'#A7C9B6':day.isToday?'#111':'#C8D1DE',
+          bgcolor:day.practiced?'#E7F2EB':'#fff',
+          color:day.practiced?'#216650':day.isToday?'#111':'#475467',
           display:'grid',placeItems:'center',
         }}>
           {day.practiced?<Check size={16} strokeWidth={2.2}/>:<AlexText sx={{fontSize:{xs:13.5,lg:11.5,xl:10.5},fontWeight:day.isToday?700:400,color:'inherit'}}>{day.label}</AlexText>}
         </AlexBox>)}
       </AlexBox>
-      <AlexText sx={{fontSize:dashboardTypography.supportSecondary,fontWeight:400,lineHeight:1.2,color:'#626D63',whiteSpace:{lg:'nowrap'},overflow:'hidden',textOverflow:'ellipsis'}}>
+      <AlexText sx={{fontSize:dashboardTypography.supportSecondary,fontWeight:400,lineHeight:1.2,color:'#626D63',whiteSpace:'normal'}}>
         {weeklyQuestions} questions completed · {weeklyMinutes} minutes learned
       </AlexText>
     </DashboardCard>
 
-    <DashboardCard tone="lavender" variant="support" title="Recommended focus" value={recommendationLabel} sx={{display:{xs:'none',lg:'flex'}}}>
+    <DashboardCard tone="white" variant="support" title="Recommended focus" value={recommendationLabel} sx={{display:{xs:'none',lg:'flex'}}}>
       {recommendationReason&&<AlexText sx={{fontSize:dashboardTypography.supportBody,lineHeight:1.4,fontWeight:400,color:'#475467'}}>{recommendationReason}</AlexText>}
     </DashboardCard>
   </AlexBox>
@@ -169,8 +169,8 @@ function GoalRow({complete,label,value,children}:{complete:boolean;label:string;
       <Star size={17} fill="currentColor" strokeWidth={1.4}/>
     </AlexBox>
     <AlexText sx={{fontFamily:'inherit',fontSize:dashboardTypography.supportBody,fontWeight:400,lineHeight:1.3,color:'#111',minWidth:0}}>
-      <AlexBox component="span" sx={{textDecoration:'underline',textUnderlineOffset:'2px'}}>{label}</AlexBox>
-      <AlexBox component="span"> · {value}</AlexBox>
+      <AlexBox component="span" sx={{fontWeight:650}}>{label}</AlexBox>
+      <AlexBox component="span" sx={{display:'block',fontSize:12,color:'#626D63'}}>{value}</AlexBox>
     </AlexText>
     <AlexBox sx={{display:'flex',alignItems:'center',gap:.45}}>{children}</AlexBox>
   </AlexBox>
