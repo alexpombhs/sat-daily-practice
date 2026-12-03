@@ -87,13 +87,14 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
 
   return <AlexBox
     data-testid="app-layout"
+    data-dashboard-layout={active==='dashboard'?'true':undefined}
     sx={{
       minHeight:'100dvh',
       height:'auto',
       maxHeight:'none',
       width:'100%',
       maxWidth:'100vw',
-      overflowX:'hidden',
+      overflowX:active==='dashboard'?'clip':'hidden',
       overflowY:'visible',
       bgcolor:contentBackground,
       color:'#17382E',
@@ -215,7 +216,7 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
         pb:'calc(76px + env(safe-area-inset-bottom))',
         '@media (min-width:768px)':{pb:0},
         boxSizing:'border-box',
-        overflowX:'hidden',
+        overflowX:active==='dashboard'?'clip':'hidden',
         transition:{lg:'margin-left .18s ease, width .18s ease'},
       }}
     >
@@ -226,7 +227,7 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
         height:'auto',
         mx:'auto',
         overflowX:'clip',
-        '& > *':{width:'100%',minWidth:0,overflowX:'hidden'},
+        '& > *':{width:'100%',minWidth:0,overflowX:active==='dashboard'?'visible':'hidden'},
       }}>
         {showSignInPrompt&&authReady&&!user&&<AlexBox
           role="status"
