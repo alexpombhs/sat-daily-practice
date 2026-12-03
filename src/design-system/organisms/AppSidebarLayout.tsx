@@ -89,12 +89,12 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
     data-testid="app-layout"
     sx={{
       minHeight:'100dvh',
-      height:{lg:active==='dashboard'?'100dvh':'auto'},
-      maxHeight:{lg:active==='dashboard'?'100dvh':'none'},
+      height:'auto',
+      maxHeight:'none',
       width:'100%',
       maxWidth:'100vw',
       overflowX:'hidden',
-      overflowY:{lg:active==='dashboard'?'hidden':'visible'},
+      overflowY:'visible',
       bgcolor:contentBackground,
       color:'#17382E',
     }}
@@ -208,8 +208,8 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
           ml:'72px',
         },
         minHeight:'100dvh',
-        height:{lg:active==='dashboard'?'100dvh':'auto'},
-        overflowY:{lg:active==='dashboard'?'hidden':'visible'},
+        height:'auto',
+        overflowY:'visible',
         px:{xs:1.25,sm:2.25,md:3,lg:3.5},
         maxWidth:{xs:'100%',lg:'none'},
         pb:'calc(76px + env(safe-area-inset-bottom))',
@@ -223,14 +223,14 @@ export default function AppSidebarLayout({active,collapsed,onToggleCollapsed,onD
         width:'100%',
         maxWidth:'100%',
         minWidth:0,
-        height:{lg:active==='dashboard'?'100%':'auto'},
+        height:'auto',
         mx:'auto',
         overflowX:'clip',
-        '& > *':{width:'100%',maxWidth:'100%',minWidth:0,overflowX:'hidden'},
+        '& > *':{width:'100%',minWidth:0,overflowX:'hidden'},
       }}>
         {showSignInPrompt&&authReady&&!user&&<AlexBox
           role="status"
-          sx={{display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:1.5,py:1.25,px:1.75,mt:1.5,mb:1.5,border:'1px solid #D9D0C1',borderRadius:2,bgcolor:'#F0F6FF'}}
+          sx={{display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:1.5,py:1.25,px:1.75,mt:1.5,mb:1.5,border:'1px solid #D9D0C1',borderRadius:2,bgcolor:'#FFF9F0'}}
         >
           <AlexText sx={{fontSize:14,fontWeight:650,color:'#17382E'}}>Sign in to save your SAT practice progress and sync it across devices.</AlexText>
           <AlexButtonBase onClick={onSettings} aria-label="Sign in to your account" sx={{px:2,py:1,minHeight:42,borderRadius:2,bgcolor:'#17382E',color:'#fff',fontWeight:800,'&:hover':{bgcolor:'#195440'}}}>Sign in</AlexButtonBase>
