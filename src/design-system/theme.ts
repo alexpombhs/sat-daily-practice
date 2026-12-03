@@ -5,10 +5,10 @@ export const dashboardTypography={
   heroTitle:{xs:'clamp(26px,8vw,32px)',sm:'clamp(30px,4.6vw,36px)',lg:'clamp(31px,2.15vw,40px)'},
   heroBody:{xs:'clamp(12px,3.5vw,14px)',sm:'clamp(12.5px,1.9vw,14.5px)',lg:'clamp(12.5px,.86vw,15px)'},
   heroScore:{xs:'clamp(20px,6vw,25px)',sm:'clamp(21px,3vw,27px)',lg:'clamp(22px,1.55vw,29px)'},
-  cardTitle:{xs:'clamp(9px,2.8vw,10px)',sm:'clamp(9px,1.35vw,10.5px)',lg:'clamp(9px,.66vw,11px)'},
+  cardTitle:{xs:'13px',sm:'13px',lg:'14px'},
   metricValue:{xs:'clamp(25px,7vw,32px)',sm:'clamp(28px,4vw,34px)',lg:'clamp(28px,2vw,36px)'},
-  supportBody:{xs:'clamp(11px,3vw,12.5px)',sm:'clamp(11.5px,1.6vw,13px)',lg:'clamp(11.5px,.76vw,13.5px)'},
-  supportSecondary:{xs:'clamp(10px,2.8vw,11.5px)',sm:'clamp(10.5px,1.5vw,12px)',lg:'clamp(10.5px,.7vw,12px)'},
+  supportBody:{xs:'13px',sm:'14px',lg:'14px'},
+  supportSecondary:{xs:'12px',sm:'12px',lg:'12px'},
   supportTitle:{xs:'clamp(18px,5.5vw,21px)',sm:'clamp(19px,2.8vw,22px)',lg:'clamp(19px,1.35vw,23px)'},
 } as const
 
@@ -16,12 +16,12 @@ export const dashboardTypography={
 export const dashboardCardTokens={
   radius:'18px',
   padding:{
-    metric:{xs:1.5,sm:1.7,xl:1.8},
+    metric:{xs:2,sm:2,xl:2},
     hero:{xs:1.25,sm:1.4,xl:1.5},
     compact:{xs:1.1,sm:1.25,xl:1.35},
-    support:{xs:1.6,sm:1.7,xl:1.7},
+    support:{xs:2,sm:2,xl:2},
   },
-  gap:{xs:.55,sm:.65,xl:.7},
+  gap:{xs:.8,sm:1,xl:1},
   iconBox:{
     metric:{xs:34,sm:34,xl:34},
     hero:{xs:30,sm:32,xl:32},
