@@ -675,7 +675,7 @@ nav[aria-label="Mobile primary navigation"]{margin:0}
   /* Shared row tracks: metrics and calendar share row one, support cards
      and practice plan share row two. Subgrid keeps both edges aligned
      without fixing the viewport height or clipping longer content. */
-  .dashboard-bottom{grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);grid-template-rows:minmax(min-content,1.35fr) minmax(min-content,1fr)}
+  .dashboard-bottom{grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);grid-template-rows:minmax(min-content,1fr) minmax(min-content,.85fr)}
   .dashboard-bottom-left,.dashboard-bottom-right{display:grid!important;grid-row:1 / span 2;grid-template-rows:subgrid;gap:20px!important;min-height:0}
   .dashboard-bottom-left{grid-column:1}
   .dashboard-bottom-right{grid-column:2}
@@ -920,4 +920,17 @@ nav[aria-label="Mobile primary navigation"]{margin:0}
 [data-dashboard-layout="true"] .dashboard-bottom-right {
   min-height:0;
   overflow:visible !important;
+}
+
+/* Compact desktop dashboard: fit ordinary laptop heights without clipping.
+   Natural document flow remains available when content needs more space. */
+@media (min-width:1200px) and (max-height:1000px){
+  .dashboard-shell{padding:16px 0 18px;gap:16px;min-height:100dvh;--dashboard-column-gap:16px}
+  .dashboard-bottom,.dashboard-bottom-left,.dashboard-bottom-right,.dashboard-bottom-left>div{gap:16px!important}
+  .dashboard-bottom{grid-template-rows:minmax(min-content,1fr) minmax(min-content,.85fr)}
+  .dashboard-bottom-left>div>div:last-child>div{gap:16px}
+  .dashboard-top .study-plan-metrics{padding:12px}
+  .dashboard-top .study-plan-metrics > .MuiPaper-root{padding:10px;gap:4px}
+  .dashboard-top .study-plan-metrics > div:nth-child(2) > .MuiPaper-root{padding:10px;gap:4px}
+  .dashboard-bottom .MuiPaper-root{padding:12px}
 }
