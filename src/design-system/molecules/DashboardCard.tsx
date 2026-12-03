@@ -47,10 +47,11 @@ export default function DashboardCard({tone,variant='metric',icon,title,value,va
     width:iconBox,
     height:iconBox,
     flex:'0 0 auto',
-    borderRadius:'50%',
+    borderRadius:'10px',
     display:'grid',
     placeItems:'center',
-    bgcolor:'rgba(255,255,255,.76)',
+    bgcolor:variant==='metric'?palette.bg:'#F8EFE2',
+    border:variant==='metric'?'1px solid #DED5C8':'none',
     color:palette.icon,
     '& svg':{width:iconSize,height:iconSize},
   }}>{icon}</AlexBox>:null
@@ -60,9 +61,9 @@ export default function DashboardCard({tone,variant='metric',icon,title,value,va
     minWidth:0,
     minHeight:0,
     height:'100%',
-    border:`1px solid ${palette.border}`,
+    border:`1px solid ${variant==='metric'?'#DED5C8':palette.border}`,
     borderRadius:dashboardCardTokens.radius,
-    bgcolor:palette.bg,
+    bgcolor:variant==='metric'?'#FFFFFF':palette.bg,
     boxShadow:'none',
     p:dashboardCardTokens.padding[variant],
     display:'flex',
@@ -73,7 +74,7 @@ export default function DashboardCard({tone,variant='metric',icon,title,value,va
   }}>
     {variant==='metric'?<>
       {iconNode}
-      <AlexBox sx={{display:'flex',alignItems:'center',gap:.45,minWidth:0}}>
+      <AlexBox sx={{display:'flex',alignItems:'flex-start',gap:.45,minWidth:0,minHeight:'2.4em'}}>
         <CardTitle>{title}</CardTitle>
         {trailing}
       </AlexBox>
@@ -93,10 +94,12 @@ export default function DashboardCard({tone,variant='metric',icon,title,value,va
       {trailing&&<AlexBox sx={{display:'grid',placeItems:'center',flex:'0 0 auto'}}>{trailing}</AlexBox>}
     </AlexBox>}
 
-    {value!==undefined&&<AlexBox sx={{display:'flex',alignItems:'center',gap:.35,minWidth:0}}>
+    {value!==undefined&&<AlexBox sx={{display:'flex',alignItems:'center',gap:.35,minWidth:0,mt:variant==='metric'?'auto':0,pt:variant==='metric'?1:0,borderTop:variant==='metric'?'1px dashed #DED5C8':'none'}}>
       <AlexText component="div" sx={{
         fontFamily:'inherit',
-        fontSize:valueFontSize??valueSize,
+        fontSize:variant==='metric'?'clamp(17px,20cqi,28px)':valueFontSize??valueSize,
+        fontVariantNumeric:'tabular-nums',
+        overflowWrap:'anywhere',
         lineHeight:1,
         letterSpacing:'-.02em',
         fontWeight:750,
@@ -119,7 +122,7 @@ export default function DashboardCard({tone,variant='metric',icon,title,value,va
   function CardTitle({children}:{children:ReactNode}){
     return <AlexText component={variant==='support'?'h3':'p'} sx={{
       minWidth:0,
-      color:palette.title,
+      color:'#17382E',
       fontSize:dashboardTypography.cardTitle,
       lineHeight:1.2,
       fontWeight:750,
