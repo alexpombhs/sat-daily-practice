@@ -14,8 +14,6 @@ type Props={
   sessions:SessionSummary[]
   dailyQuestions:number
   failedQuestionCount:number
-  recommendationLabel?:string
-  recommendationReason?:string
   isExamDay?:boolean
   examLabel?:string|null
   signedIn:boolean
@@ -39,7 +37,7 @@ function startOfWeek(today:Date){
 }
 
 export default function DailyPracticeGoals({
-  attempts,sessions,dailyQuestions,failedQuestionCount,recommendationLabel='Keep practicing',recommendationReason,
+  attempts,sessions,dailyQuestions,failedQuestionCount,
   isExamDay=false,examLabel,signedIn,vocabularyDailyTarget=20,onPracticeMath,onPracticeReadingWriting,onPracticeVocabulary,onReviewFailed,
 }:Props){
   const[vocabularyAttempts,setVocabularyAttempts]=useState<VocabularyAttempt[]>([])
@@ -112,8 +110,8 @@ export default function DailyPracticeGoals({
     '&:hover':{bgcolor:'#F3F7FB'},
   }
 
-  return <AlexBox sx={{display:'grid',gridTemplateColumns:{xs:'minmax(0,1fr)',sm:'minmax(0,1.2fr) minmax(0,1fr)',lg:'minmax(0,1.2fr) minmax(0,1fr)'},gridTemplateRows:{xs:'auto',lg:'auto auto'},gap:2,minHeight:0,height:'100%',alignItems:'stretch'}}>
-    <DashboardCard tone="white" variant="support" title="Today's goals" sx={{gridRow:{lg:'1 / span 2'},gridColumn:{sm:1},justifyContent:'flex-start'}}> 
+  return <AlexBox sx={{display:'grid',gridTemplateColumns:{xs:'minmax(0,1fr)',sm:'minmax(0,1.2fr) minmax(0,1fr)',lg:'minmax(0,1.2fr) minmax(0,1fr)'},gridTemplateRows:'auto',gap:2,minHeight:0,height:'100%',alignItems:'stretch'}}>
+    <DashboardCard tone="white" variant="support" title="Today's goals" sx={{gridColumn:{sm:1},justifyContent:'flex-start'}}> 
       {noPracticeToday
         ?<AlexBox sx={{display:'grid',gap:.45}}>
           <AlexText sx={isExamDay?{fontFamily:'inherit',fontSize:dashboardTypography.supportTitle,fontWeight:600,lineHeight:1,letterSpacing:'-.02em',color:'#17382E'}:{fontSize:dashboardTypography.supportBody,fontWeight:600,color:'#17382E'}}>
@@ -137,7 +135,7 @@ export default function DailyPracticeGoals({
         </AlexBox>}
     </DashboardCard>
 
-    <DashboardCard tone="white" variant="support" icon={<Flame/>} title={`${streak} day streak`} sx={{gap:1,gridColumn:{sm:2},gridRow:{lg:1}}}> 
+    <DashboardCard tone="white" variant="support" icon={<Flame/>} title={`${streak} day streak`} sx={{gap:1,gridColumn:{sm:2}}}> 
       <AlexText sx={{fontSize:dashboardTypography.supportBody,lineHeight:1.25,fontWeight:400,color:'#111'}}>
         {daysToWeeklyStreak>0?`${daysToWeeklyStreak} days left to start your weekly streak!`:'Your weekly streak is underway!'}
       </AlexText>
@@ -157,9 +155,7 @@ export default function DailyPracticeGoals({
       </AlexText>
     </DashboardCard>
 
-    <DashboardCard tone="white" variant="support" title="Recommended focus" value={recommendationLabel} sx={{display:{xs:'none',lg:'flex'},borderTop:'5px solid #A7DCC1',gap:.75,gridColumn:{lg:2},gridRow:{lg:2}}}>
-      {recommendationReason&&<AlexText sx={{fontSize:dashboardTypography.supportBody,lineHeight:1.4,fontWeight:400,color:'#475467'}}>{recommendationReason}</AlexText>}
-    </DashboardCard>
+
   </AlexBox>
 }
 
