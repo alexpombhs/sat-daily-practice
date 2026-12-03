@@ -12,7 +12,6 @@ import AlexSurface from '../atoms/AlexSurface'
 import AlexText from '../atoms/AlexText'
 import MetricCard from '../molecules/MetricCard'
 import SectionPanel from '../molecules/SectionPanel'
-import DashboardCard from '../molecules/DashboardCard'
 import PerformanceChartCard from '../molecules/PerformanceChartCard'
 import QuestionStatsTable from '../molecules/QuestionStatsTable'
 import QuestionCoverageCharts from './QuestionCoverageCharts'
@@ -176,17 +175,7 @@ export default function PerformanceDashboard({
         valueColor={progressColor}
         valueFontSize="clamp(20px,25cqi,34px)"
       />
-      {summary.recommendation&&<DashboardCard
-        tone="white"
-        variant="support"
-        title="Recommended focus"
-        value={summary.recommendation.label}
-        sx={{display:{xs:'flex',lg:'none'},minHeight:{xs:160,sm:0}}}
-      >
-        <AlexText sx={{fontSize:{xs:11.5,sm:12},lineHeight:1.35,color:'#475467'}}>
-          {summary.recommendation.reason}
-        </AlexText>
-      </DashboardCard>}
+
     </AlexBox>
     {compactRecommendationExtra&&<AlexBox sx={{minHeight:0}}>{compactRecommendationExtra}</AlexBox>}
   </AlexBox>
