@@ -1021,7 +1021,7 @@ export default function App(){
                 gridTemplateColumns:{xs:'28px minmax(0,1fr)',xl:'24px minmax(0,1fr)'},
                 alignItems:'center',
                 columnGap:1,
-                py:1,
+                py:{xs:1,lg:'clamp(4px,.7dvh,8px)'},
                 borderTop:index===0?'none':'1px dashed #DED5C8',
                 minWidth:0,
                 maxWidth:'100%',
