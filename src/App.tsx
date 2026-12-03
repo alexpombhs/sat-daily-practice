@@ -617,7 +617,7 @@ export default function App(){
     goTo(i+1)
   }
 
-  function withSidebar(active:SidebarKey,content:ReactNode,background='#fff'){
+  function withSidebar(active:SidebarKey,content:ReactNode,background='#FFF5E8'){
     return <><AppSidebarLayout
       active={active}
       collapsed={sidebarCollapsed}
@@ -667,7 +667,7 @@ export default function App(){
   if(view==='account')return withSidebar('practice',<main className="shell">
     <div className="page-heading"><div><p className="eyebrow">Account</p><h1>Account & sync</h1></div></div>
     <AccountAuthPanel email={authUser?.email??null}/>
-  </main>,'#F7F6F2')
+  </main>,'#FFF5E8')
 
   if(authUser&&settingsCloudUser!==authUser.id)return withSidebar('dashboard',<main className="practice" role="status" style={{padding:24}}>
     {settingsLoadError?<><p>Unable to load saved settings. Your cloud preferences have not been overwritten.</p><AlexButton onClick={()=>setSettingsReload(value=>value+1)}>Retry settings load</AlexButton></>:'Loading saved settings…'}
@@ -682,7 +682,7 @@ export default function App(){
   
   if(view==='pre-test-question')return withSidebar('dashboard',<main className="practice pre-test-question-page">
     <AlexBox sx={{display:'flex',alignItems:'center',justifyContent:'space-between',p:1,mb:1}}>
-      <AlexBox sx={{fontWeight:850,color:'#08275B'}}>PRE-TEST REVIEW · Individual question</AlexBox>
+      <AlexBox sx={{fontWeight:850,color:'#17382E'}}>PRE-TEST REVIEW · Individual question</AlexBox>
       <AlexButton tone="secondary" onClick={()=>navigateTo('pre-test-review')}>Back to categories</AlexButton>
     </AlexBox>
     {preTestQuestion?<div className="practice-workspace">
@@ -715,7 +715,7 @@ export default function App(){
         preTestMode
       />
     </div>:<AlexBox sx={{p:2}}>Choose a question from Pre-Test Review to begin.</AlexBox>}
-  </main>,'#F7F6F2')
+  </main>,'#FFF5E8')
 
   if(view==='pre-test-review')return withSidebar('dashboard',<main className="shell" style={{overflowY:'auto',height:'100%'}}>
     <PreTestConceptReview
@@ -728,7 +728,7 @@ export default function App(){
       onReview={reviewConceptQuestion}
       onStartGroup={(subject,label,ids)=>void beginPractice(subject,'all',ids,[{concept:label,questionIds:ids}],false,{psatDomain:'all',failedOnly:false,failedEverOnly:false})}
     />
-  </main>,'#F7F6F2')
+  </main>,'#FFF5E8')
 
   if(view==='practice'&&!current){
     return withSidebar('practice',<main className="shell">
@@ -771,8 +771,8 @@ export default function App(){
       {preTestGroups.length>0&&!reviewMode&&(()=>{
         const group=preTestGroups.find(g=>g.questionIds.includes(current.id))
         const within=group?.questionIds.indexOf(current.id)??0
-        return <AlexBox sx={{p:1.4,mb:1,bgcolor:'#EAF3FF',border:'1px solid #D9E7F8',borderRadius:2}}>
-          <AlexBox sx={{fontWeight:600,color:'#08275B',fontSize:14}}>PRE-TEST REVIEW · {group?.concept}</AlexBox>
+        return <AlexBox sx={{p:1.4,mb:1,bgcolor:'#FCE1D5',border:'1px solid #D9D0C1',borderRadius:2}}>
+          <AlexBox sx={{fontWeight:600,color:'#17382E',fontSize:14}}>PRE-TEST REVIEW · {group?.concept}</AlexBox>
           <AlexBox sx={{fontSize:12.5,color:'#405B80',mt:.3}}>{qs.length} questions from this group · Question {within+1} of {qs.length} · New questions first, followed by earlier misses</AlexBox>
         </AlexBox>
       })()}
@@ -813,7 +813,7 @@ export default function App(){
           reviewMode={reviewMode}
         />
       </div>
-    </main>,'#F7F6F2')
+    </main>,'#FFF5E8')
   }
 
   if(view==='results'){
@@ -827,13 +827,13 @@ export default function App(){
         <p>{session.correct} of {session.total} correct · {formatDuration(session.averageMs)} average</p>
         {scoreAfterSession&&<AlexBox sx={{my:1.5,p:1.5,border:'1px solid #D9E5F2',borderRadius:2,bgcolor:'#F5F9FF',display:'grid',gap:.45}}>
           <AlexBox sx={{fontSize:12.5,fontWeight:600,color:'#344054'}}>Updated practice SAT score estimate</AlexBox>
-          <AlexBox sx={{fontSize:22,fontWeight:600,color:'#08275B'}}>
+          <AlexBox sx={{fontSize:22,fontWeight:600,color:'#17382E'}}>
             {scoreAfterSession.score}
-            <AlexBox component="span" sx={{ml:1,fontSize:12.5,color:scoreAfterSession.delta>0?'#027A48':scoreAfterSession.delta<0?'#B42318':'#667085'}}>
+            <AlexBox component="span" sx={{ml:1,fontSize:12.5,color:scoreAfterSession.delta>0?'#027A48':scoreAfterSession.delta<0?'#B42318':'#626D63'}}>
               {scoreAfterSession.delta>0?'+'+scoreAfterSession.delta:scoreAfterSession.delta<0?String(scoreAfterSession.delta):'No change'} {scoreAfterSession.delta!==0?'points':''}
             </AlexBox>
           </AlexBox>
-          <AlexBox sx={{fontSize:12,color:'#667085',lineHeight:1.5}}>Completed sessions update your rolling practice estimate using recent distinct questions and reviewed answers. Higher accuracy can improve the estimate, but completing a session alone does not guarantee an increase.</AlexBox>
+          <AlexBox sx={{fontSize:12,color:'#626D63',lineHeight:1.5}}>Completed sessions update your rolling practice estimate using recent distinct questions and reviewed answers. Higher accuracy can improve the estimate, but completing a session alone does not guarantee an increase.</AlexBox>
         </AlexBox>}
         <div className="hero-actions">
           {completedSession&&<AlexButton onClick={()=>reviewSession(completedSession)}>Review answers</AlexButton>}
@@ -870,11 +870,11 @@ export default function App(){
     onSignIn={()=>navigateTo('account')}
     preferences={settings.vocabulary}
     onPreferencesChange={vocabulary=>setSettings(previous=>({...previous,vocabulary}))}
-  />,'#F7F6F2')
+  />,'#FFF5E8')
 
-  if(view==='question-bank')return withSidebar('question-bank',<QuestionBankReview questionsPdf={qpdf}/>,'#F7F6F2')
+  if(view==='question-bank')return withSidebar('question-bank',<QuestionBankReview questionsPdf={qpdf}/>,'#FFF5E8')
 
-  if(view==='parsing-issues')return withSidebar('parsing-issues',<ParsingIssuesDashboard questionsPdf={qpdf} answersPdf={apdf}/>,'#F7F6F2')
+  if(view==='parsing-issues')return withSidebar('parsing-issues',<ParsingIssuesDashboard questionsPdf={qpdf} answersPdf={apdf}/>,'#FFF5E8')
 
   if(view==='sources')return withSidebar('resources',<main className="shell">
     <div className="page-heading"><div><p className="eyebrow">Resources</p><h1>Shared sources</h1></div></div>
@@ -996,7 +996,7 @@ export default function App(){
         >
           {practiceRecommendation.isExamDay
             ?<AlexBox sx={{display:'flex',flexDirection:'column',justifyContent:'center',gap:.75,py:1.1}}>
-              <AlexBox sx={{fontFamily:'Georgia, "Times New Roman", serif',fontSize:dashboardTypography.supportTitle,fontWeight:700,lineHeight:1,letterSpacing:'-.02em',color:'#08275B'}}>
+              <AlexBox sx={{fontFamily:'inherit',fontSize:dashboardTypography.supportTitle,fontWeight:700,lineHeight:1,letterSpacing:'-.02em',color:'#17382E'}}>
                 {practiceRecommendation.activeExamLabel??'Exam'} test day
               </AlexBox>
               <AlexBox sx={{fontSize:dashboardTypography.supportBody,color:'#475467'}}>
@@ -1056,7 +1056,7 @@ export default function App(){
                   fontSize:dashboardTypography.supportBody,
                   lineHeight:1.2,
                   fontWeight:800,
-                  color:'#08275B',
+                  color:'#17382E',
                   minWidth:0,
                   maxWidth:'48%',
                   overflow:'hidden',
@@ -1073,7 +1073,7 @@ export default function App(){
         </DashboardCard>
       </AlexBox>
     </AlexBox>
-  </main>,'#F7F6F2')
+  </main>,'#FFF5E8')
 
   return withSidebar('practice',<PracticeHub
     settings={settings}
